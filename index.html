@@ -1,741 +1,1623 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ToolBox — 50+ Free Daily Tools</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0f0c29">
+<title>ToolKit Pro — 50+ Tools + AI + Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0f0f1a;
-    --card: #1a1a2e;
-    --card2: #16213e;
-    --accent1: #f72585;
-    --accent2: #7209b7;
-    --accent3: #3a0ca3;
-    --accent4: #4361ee;
-    --accent5: #4cc9f0;
-    --accent6: #06d6a0;
-    --accent7: #ffd60a;
-    --accent8: #ff6b6b;
-    --text: #e0e0ff;
-    --muted: #8888aa;
-    --border: #2a2a4a;
-    --radius: 16px;
+    --bg: #060610;
+    --bg2: #0d0d1f;
+    --card: #10112a;
+    --card2: #161830;
+    --accent: #00f5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --border: rgba(0,245,255,0.15);
+    --glow: 0 0 20px rgba(0,245,255,0.3);
+    --glow2: 0 0 20px rgba(124,58,237,0.4);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Rajdhani', sans-serif;
     min-height: 100vh;
+    overflow-x: hidden;
   }
-  /* HEADER */
-  header {
-    background: linear-gradient(135deg, #0f0f1a 0%, #1a0533 50%, #0f0f1a 100%);
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background: radial-gradient(ellipse at 20% 20%, rgba(124,58,237,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(0,245,255,0.06) 0%, transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+ 
+  /* NAV */
+  nav {
+    position:sticky; top:0; z-index:100;
+    background: rgba(6,6,16,0.95);
+    backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
-    padding: 28px 20px 24px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+    padding: 0 1rem;
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px;
   }
-  header::before {
-    content: '';
-    position: absolute;
-    top: -60px; left: 50%; transform: translateX(-50%);
-    width: 600px; height: 200px;
-    background: radial-gradient(ellipse, rgba(247,37,133,0.25) 0%, transparent 70%);
-    pointer-events: none;
+  .logo {
+    font-family:'Orbitron',sans-serif;
+    font-size:1.2rem; font-weight:900;
+    background: linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
   }
-  header h1 {
-    font-size: 2.8rem;
-    font-weight: 900;
-    background: linear-gradient(90deg, var(--accent1), var(--accent5), var(--accent6));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: -1px;
+  .nav-tabs {
+    display:flex; gap:4px;
+    overflow-x:auto; scrollbar-width:none;
   }
-  header p {
-    color: var(--muted);
-    margin-top: 6px;
-    font-size: 1rem;
+  .nav-tabs::-webkit-scrollbar { display:none; }
+  .nav-btn {
+    background:none; border:none; color:var(--text2);
+    font-family:'Rajdhani',sans-serif; font-size:0.85rem; font-weight:600;
+    padding:6px 14px; border-radius:6px; cursor:pointer;
+    transition:all 0.2s; white-space:nowrap; letter-spacing:0.5px;
   }
-  /* SEARCH */
-  .search-bar {
-    max-width: 560px;
-    margin: 22px auto 0;
-    position: relative;
+  .nav-btn:hover, .nav-btn.active {
+    background: rgba(0,245,255,0.1);
+    color: var(--accent);
+    box-shadow: var(--glow);
   }
-  .search-bar input {
-    width: 100%;
-    padding: 14px 20px 14px 50px;
-    border-radius: 50px;
-    border: 2px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-family: 'Nunito', sans-serif;
-    font-size: 1rem;
-    outline: none;
-    transition: border 0.2s;
+ 
+  /* MAIN */
+  main { position:relative; z-index:1; padding:1rem; max-width:1400px; margin:0 auto; }
+ 
+  /* SECTIONS */
+  .section { display:none; }
+  .section.active { display:block; }
+ 
+  /* HERO */
+  .hero {
+    text-align:center; padding:2rem 1rem 1.5rem;
   }
-  .search-bar input:focus { border-color: var(--accent4); }
-  .search-bar .icon {
-    position: absolute;
-    left: 18px; top: 50%; transform: translateY(-50%);
-    font-size: 1.2rem; color: var(--muted);
+  .hero h1 {
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(1.5rem,5vw,3rem); font-weight:900;
+    background: linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:0.5rem;
+    animation: pulse 3s ease-in-out infinite;
   }
-  /* CATEGORIES */
-  .categories {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    justify-content: center;
-    padding: 24px 20px 0;
-    max-width: 1200px; margin: 0 auto;
+  @keyframes pulse {
+    0%,100%{filter:brightness(1)} 50%{filter:brightness(1.3)}
   }
-  .cat-btn {
-    padding: 8px 18px;
-    border-radius: 50px;
-    border: 2px solid var(--border);
-    background: var(--card);
-    color: var(--muted);
-    cursor: pointer;
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 700;
-    transition: all 0.2s;
+  .hero p { color:var(--text2); font-size:1rem; }
+ 
+  /* TOOL GRID */
+  .tools-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px,1fr));
+    gap:10px; margin-top:1rem;
   }
-  .cat-btn:hover, .cat-btn.active {
-    background: var(--accent4);
-    border-color: var(--accent4);
-    color: #fff;
-  }
-  /* GRID */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-    padding: 28px 20px 60px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  /* TOOL CARD */
   .tool-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius:12px; padding:16px 12px;
+    cursor:pointer; transition:all 0.25s;
+    text-align:center; position:relative; overflow:hidden;
   }
-  .tool-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  .tool-card::before {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg,rgba(0,245,255,0.05),transparent);
+    opacity:0; transition:opacity 0.3s;
   }
-  .tool-card-header {
-    padding: 18px 18px 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .tool-card:hover { transform:translateY(-3px); border-color:var(--accent); box-shadow:var(--glow); }
+  .tool-card:hover::before { opacity:1; }
+  .tool-icon { font-size:2rem; margin-bottom:8px; display:block; }
+  .tool-name { font-size:0.8rem; font-weight:600; color:var(--text); }
+  .tool-cat { font-size:0.68rem; color:var(--text2); margin-top:2px; }
+ 
+  /* TOOL PANEL */
+  .tool-panel {
+    display:none; position:fixed; inset:0; z-index:200;
+    background: rgba(6,6,16,0.97);
+    backdrop-filter:blur(20px);
+    overflow-y:auto; padding:1rem;
   }
-  .tool-icon {
-    width: 48px; height: 48px;
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem;
-    flex-shrink: 0;
+  .tool-panel.open { display:flex; flex-direction:column; }
+  .panel-header {
+    display:flex; align-items:center; gap:1rem;
+    margin-bottom:1.5rem;
   }
-  .tool-card h3 {
-    font-size: 1rem;
-    font-weight: 800;
-    color: #fff;
+  .back-btn {
+    background: rgba(0,245,255,0.1); border:1px solid var(--border);
+    color:var(--accent); padding:8px 16px; border-radius:8px;
+    cursor:pointer; font-family:'Rajdhani',sans-serif; font-weight:600;
+    transition:all 0.2s;
   }
-  .tool-card p {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 2px;
+  .back-btn:hover { background:rgba(0,245,255,0.2); }
+  .panel-title {
+    font-family:'Orbitron',sans-serif; font-size:1.2rem;
+    background: linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
   }
-  .tool-card-body {
-    padding: 0 18px 18px;
-    display: none;
+  .panel-body { flex:1; }
+ 
+  /* INPUT STYLES */
+  .inp {
+    width:100%; background:var(--card2); border:1px solid var(--border);
+    color:var(--text); font-family:'Rajdhani',sans-serif; font-size:1rem;
+    padding:10px 14px; border-radius:8px; outline:none; margin:6px 0;
+    transition:border-color 0.2s;
   }
-  .tool-card.open .tool-card-body { display: block; }
-  .tool-card-body input, .tool-card-body textarea, .tool-card-body select {
-    width: 100%;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: 1.5px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.9rem;
-    margin-bottom: 8px;
-    outline: none;
-    transition: border 0.2s;
-    resize: vertical;
-  }
-  .tool-card-body input:focus,
-  .tool-card-body textarea:focus,
-  .tool-card-body select:focus { border-color: var(--accent4); }
-  .tool-card-body .row { display: flex; gap: 8px; margin-bottom: 8px; }
-  .tool-card-body .row input, .tool-card-body .row select { margin-bottom: 0; }
+  .inp:focus { border-color:var(--accent); box-shadow:var(--glow); }
+  textarea.inp { resize:vertical; min-height:100px; }
   .btn {
-    padding: 10px 20px;
-    border-radius: 10px;
-    border: none;
-    background: linear-gradient(135deg, var(--accent4), var(--accent2));
-    color: #fff;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
-    width: 100%;
-    transition: opacity 0.2s;
-    margin-bottom: 8px;
+    background: linear-gradient(135deg,var(--accent2),var(--accent));
+    color:#fff; border:none; padding:10px 24px; border-radius:8px;
+    cursor:pointer; font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:700;
+    transition:all 0.2s; letter-spacing:0.5px; margin:6px 4px 0;
   }
-  .btn:hover { opacity: 0.85; }
-  .btn.secondary {
-    background: var(--card2);
-    border: 1.5px solid var(--border);
-  }
+  .btn:hover { opacity:0.85; transform:translateY(-1px); }
+  .btn-sm { padding:6px 14px; font-size:0.85rem; }
   .result {
-    background: var(--bg);
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--accent5);
-    word-break: break-all;
-    min-height: 38px;
-    margin-top: 4px;
-    white-space: pre-wrap;
+    background:var(--card2); border:1px solid var(--border);
+    border-radius:8px; padding:14px; margin-top:10px;
+    font-size:0.95rem; line-height:1.6; word-break:break-all;
   }
+  label { font-size:0.9rem; color:var(--text2); display:block; margin-top:8px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .col { flex:1; min-width:120px; }
+ 
+  /* CATEGORY FILTER */
+  .cat-filter {
+    display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem;
+  }
+  .cat-btn {
+    background:var(--card); border:1px solid var(--border);
+    color:var(--text2); padding:5px 12px; border-radius:20px;
+    cursor:pointer; font-size:0.8rem; font-weight:600;
+    transition:all 0.2s; font-family:'Rajdhani',sans-serif;
+  }
+  .cat-btn:hover, .cat-btn.active { background:rgba(0,245,255,0.1); color:var(--accent); border-color:var(--accent); }
+ 
+  /* AI CHAT */
+  .chat-container {
+    display:flex; flex-direction:column; height:calc(100vh - 200px); max-height:600px;
+  }
+  .chat-messages {
+    flex:1; overflow-y:auto; padding:1rem;
+    background:var(--card); border-radius:12px; border:1px solid var(--border);
+    margin-bottom:1rem; scrollbar-width:thin;
+    scrollbar-color: var(--accent2) transparent;
+  }
+  .msg { margin-bottom:1rem; display:flex; gap:10px; }
+  .msg.user { flex-direction:row-reverse; }
+  .msg-bubble {
+    max-width:80%; padding:10px 14px; border-radius:12px;
+    font-size:0.95rem; line-height:1.5;
+  }
+  .msg.ai .msg-bubble { background:var(--card2); border:1px solid var(--border); }
+  .msg.user .msg-bubble { background:linear-gradient(135deg,var(--accent2),#4c1d95); }
+  .msg-avatar {
+    width:32px; height:32px; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; font-size:1rem; flex-shrink:0;
+    background:var(--card2); border:1px solid var(--border);
+  }
+  .chat-input-row { display:flex; gap:8px; }
+  .chat-input { flex:1; }
+  .typing { color:var(--accent); font-size:0.85rem; padding:4px 0; min-height:20px; }
+ 
+  /* GAMES */
+  .games-grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px;
+  }
+  .game-card {
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:20px; text-align:center; cursor:pointer; transition:all 0.25s;
+  }
+  .game-card:hover { border-color:var(--accent3); box-shadow:0 0 20px rgba(245,158,11,0.3); transform:translateY(-3px); }
+  .game-icon { font-size:3rem; margin-bottom:10px; }
+  .game-name { font-family:'Orbitron',sans-serif; font-size:0.9rem; color:var(--accent3); }
+  .game-desc { font-size:0.8rem; color:var(--text2); margin-top:4px; }
+ 
+  /* SNAKE GAME */
+  #snakeCanvas { border:2px solid var(--accent); border-radius:8px; display:block; margin:0 auto; }
+  
+  /* MEMORY GAME */
+  .memory-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:320px; margin:0 auto; }
+  .mem-card {
+    aspect-ratio:1; background:var(--card2); border:2px solid var(--border);
+    border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; cursor:pointer; transition:all 0.3s; user-select:none;
+  }
+  .mem-card.flipped { background:var(--card2); border-color:var(--accent); }
+  .mem-card.matched { background:rgba(0,245,255,0.1); border-color:var(--accent); cursor:default; }
+ 
+  /* QUIZ */
+  .quiz-option {
+    width:100%; text-align:left; background:var(--card2); border:1px solid var(--border);
+    color:var(--text); padding:12px 16px; border-radius:8px; cursor:pointer;
+    font-family:'Rajdhani',sans-serif; font-size:1rem; margin:4px 0; transition:all 0.2s;
+  }
+  .quiz-option:hover { border-color:var(--accent); color:var(--accent); }
+  .quiz-option.correct { background:rgba(0,255,100,0.15); border-color:#00ff64; color:#00ff64; }
+  .quiz-option.wrong { background:rgba(255,50,50,0.15); border-color:#ff3232; color:#ff3232; }
+ 
+  /* WORD GUESS */
+  .word-display { display:flex; gap:8px; justify-content:center; margin:1rem 0; flex-wrap:wrap; }
+  .letter-box {
+    width:40px; height:50px; background:var(--card2); border:2px solid var(--border);
+    border-radius:6px; display:flex; align-items:center; justify-content:center;
+    font-family:'Orbitron',sans-serif; font-size:1.2rem; font-weight:700; color:var(--accent);
+  }
+  .letter-box.correct { border-color:#00ff64; background:rgba(0,255,100,0.1); }
+  .letter-box.present { border-color:var(--accent3); background:rgba(245,158,11,0.1); }
+  .letter-box.absent { border-color:rgba(255,255,255,0.1); opacity:0.5; }
+ 
+  /* STATS */
+  .stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+  .stat-card {
+    background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px;
+    text-align:center;
+  }
+  .stat-val { font-family:'Orbitron',sans-serif; font-size:1.8rem; color:var(--accent); }
+  .stat-lbl { font-size:0.8rem; color:var(--text2); margin-top:4px; }
+ 
+  /* SCROLL */
+  ::-webkit-scrollbar { width:4px; height:4px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:var(--accent2); border-radius:2px; }
+ 
+  /* SEARCH */
+  .search-bar {
+    width:100%; background:var(--card2); border:1px solid var(--border);
+    color:var(--text); font-family:'Rajdhani',sans-serif; font-size:1rem;
+    padding:10px 14px 10px 40px; border-radius:30px; outline:none;
+    transition:all 0.2s; margin-bottom:1rem;
+  }
+  .search-bar:focus { border-color:var(--accent); box-shadow:var(--glow); }
+  .search-wrap { position:relative; }
+  .search-wrap::before { content:'🔍'; position:absolute; left:14px; top:50%; transform:translateY(-50%); }
+ 
   .badge {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 50px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    margin-bottom: 10px;
+    display:inline-block; background:rgba(0,245,255,0.1);
+    color:var(--accent); border:1px solid rgba(0,245,255,0.3);
+    border-radius:20px; padding:2px 8px; font-size:0.7rem; margin:2px;
   }
-  .section-title {
-    grid-column: 1 / -1;
-    font-size: 1.1rem;
-    font-weight: 900;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    padding: 8px 0 0;
-    border-top: 1px solid var(--border);
+ 
+  @media(max-width:480px) {
+    .tools-grid { grid-template-columns:repeat(3,1fr); }
+    nav { padding:0 0.5rem; }
+    .nav-btn { padding:6px 10px; font-size:0.75rem; }
   }
-  .copy-btn {
-    background: none; border: 1.5px solid var(--border);
-    color: var(--muted); border-radius: 8px;
-    padding: 5px 12px; cursor: pointer;
-    font-size: 0.8rem; font-family: 'Nunito', sans-serif;
-    font-weight: 700; float: right; margin-top: -36px; margin-right: 4px;
-    transition: all 0.2s;
-  }
-  .copy-btn:hover { border-color: var(--accent5); color: var(--accent5); }
-  #toast {
-    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-    background: var(--accent6); color: #000; padding: 10px 28px;
-    border-radius: 50px; font-weight: 700; font-size: 0.9rem;
-    opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 9999;
-  }
-  #toast.show { opacity: 1; }
-  .no-results {
-    grid-column: 1/-1; text-align: center;
-    color: var(--muted); padding: 60px 0; font-size: 1.1rem;
-  }
-  /* color themes for icons */
-  .c1 { background: rgba(247,37,133,0.15); color: var(--accent1); }
-  .c2 { background: rgba(114,9,183,0.15); color: #b44aff; }
-  .c3 { background: rgba(67,97,238,0.15); color: var(--accent4); }
-  .c4 { background: rgba(76,201,240,0.15); color: var(--accent5); }
-  .c5 { background: rgba(6,214,160,0.15); color: var(--accent6); }
-  .c6 { background: rgba(255,214,10,0.15); color: var(--accent7); }
-  .c7 { background: rgba(255,107,107,0.15); color: var(--accent8); }
-  .c8 { background: rgba(58,12,163,0.15); color: #8888ff; }
 </style>
 </head>
 <body>
-
-<header>
-  <h1>🧰 ToolBox</h1>
-  <p>50+ Free Daily Life Tools — All in One Place</p>
-  <div class="search-bar">
-    <span class="icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="Search tools..." oninput="filterTools()">
+ 
+<nav>
+  <div class="logo">⚡ ToolKit Pro</div>
+  <div class="nav-tabs">
+    <button class="nav-btn active" onclick="showSection('home')">🏠 Home</button>
+    <button class="nav-btn" onclick="showSection('tools')">🛠️ Tools</button>
+    <button class="nav-btn" onclick="showSection('ai')">🤖 AI Chat</button>
+    <button class="nav-btn" onclick="showSection('games')">🎮 Games</button>
   </div>
-</header>
-
-<div class="categories" id="catBar">
-  <button class="cat-btn active" onclick="filterCat('all',this)">All</button>
-  <button class="cat-btn" onclick="filterCat('math',this)">🧮 Math</button>
-  <button class="cat-btn" onclick="filterCat('text',this)">📝 Text</button>
-  <button class="cat-btn" onclick="filterCat('security',this)">🔐 Security</button>
-  <button class="cat-btn" onclick="filterCat('web',this)">🌐 Web/Dev</button>
-  <button class="cat-btn" onclick="filterCat('convert',this)">📐 Converter</button>
-  <button class="cat-btn" onclick="filterCat('datetime',this)">📅 Date/Time</button>
-  <button class="cat-btn" onclick="filterCat('fun',this)">🎲 Fun</button>
+</nav>
+ 
+<main>
+ 
+<!-- HOME -->
+<div class="section active" id="sec-home">
+  <div class="hero">
+    <h1>⚡ ToolKit Pro</h1>
+    <p>50+ Daily Tools • Powerful AI • 5 Fun Games • All in One App</p>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-val">50+</div><div class="stat-lbl">Daily Tools</div></div>
+    <div class="stat-card"><div class="stat-val">AI</div><div class="stat-lbl">Powered Chat</div></div>
+    <div class="stat-card"><div class="stat-val">5</div><div class="stat-lbl">Fun Games</div></div>
+    <div class="stat-card"><div class="stat-val">100%</div><div class="stat-lbl">Free to Use</div></div>
+  </div>
+  <div style="margin-top:1.5rem;">
+    <h2 style="font-family:Orbitron;font-size:1rem;color:var(--accent);margin-bottom:0.8rem;">🔥 Quick Access</h2>
+    <div class="tools-grid" id="quick-tools"></div>
+  </div>
 </div>
-
-<div class="grid" id="toolsGrid"></div>
-<div id="toast">✅ Copied!</div>
-
-<script>
-// ── TOOLS DATA ──────────────────────────────────────────────────────────────
-const tools = [
-  // MATH
-  { id:'calc', cat:'math', icon:'🧮', color:'c1', name:'Basic Calculator', desc:'Add, subtract, multiply, divide' },
-  { id:'age', cat:'math', icon:'🎂', color:'c1', name:'Age Calculator', desc:'Find exact age from birthdate' },
-  { id:'bmi', cat:'math', icon:'⚖️', color:'c1', name:'BMI Calculator', desc:'Body Mass Index calculator' },
-  { id:'pct', cat:'math', icon:'%', color:'c1', name:'Percentage Calculator', desc:'Find percentage of any number' },
-  { id:'emi', cat:'math', icon:'🏦', color:'c1', name:'EMI Calculator', desc:'Monthly loan installment' },
-  { id:'gst', cat:'math', icon:'🧾', color:'c1', name:'GST Calculator', desc:'Add or remove GST from amount' },
-  { id:'tip', cat:'math', icon:'💰', color:'c1', name:'Tip Calculator', desc:'Split bill with tip' },
-  { id:'discount', cat:'math', icon:'🏷️', color:'c1', name:'Discount Calculator', desc:'Final price after discount' },
-  { id:'si', cat:'math', icon:'📈', color:'c1', name:'Simple & Compound Interest', desc:'Calculate interest on savings' },
-  { id:'sci', cat:'math', icon:'🔢', color:'c1', name:'Scientific Calculator', desc:'Advanced math operations' },
-  // TEXT
-  { id:'wordcount', cat:'text', icon:'📝', color:'c3', name:'Word Counter', desc:'Count words & characters' },
-  { id:'caseconv', cat:'text', icon:'Aa', color:'c3', name:'Text Case Converter', desc:'UPPER, lower, Title case' },
-  { id:'lorem', cat:'text', icon:'📄', color:'c3', name:'Lorem Ipsum Generator', desc:'Generate placeholder text' },
-  { id:'typetest', cat:'text', icon:'⌨️', color:'c3', name:'Typing Speed Test', desc:'Test your WPM speed' },
-  { id:'fancy', cat:'text', icon:'✨', color:'c3', name:'Fancy Text Generator', desc:'Stylish Unicode text' },
-  { id:'palindrome', cat:'text', icon:'🔄', color:'c3', name:'Palindrome Checker', desc:'Check if text is palindrome' },
-  { id:'reverse', cat:'text', icon:'↩️', color:'c3', name:'Text Reverser', desc:'Reverse any text instantly' },
-  { id:'duplicate', cat:'text', icon:'🗑️', color:'c3', name:'Remove Duplicates', desc:'Remove duplicate lines' },
-  { id:'linecounter', cat:'text', icon:'🔢', color:'c3', name:'Line Counter', desc:'Count lines in text' },
-  { id:'textsort', cat:'text', icon:'🔤', color:'c3', name:'Sort Lines', desc:'Sort lines alphabetically' },
-  // SECURITY
-  { id:'passgen', cat:'security', icon:'🔑', color:'c2', name:'Password Generator', desc:'Strong random passwords' },
-  { id:'passcheck', cat:'security', icon:'🛡️', color:'c2', name:'Password Strength', desc:'Check password strength' },
-  { id:'md5', cat:'security', icon:'#', color:'c2', name:'MD5 Hash Generator', desc:'Generate MD5 hash of text' },
-  { id:'base64', cat:'security', icon:'🔒', color:'c2', name:'Base64 Encoder/Decoder', desc:'Encode or decode base64' },
-  { id:'urlenc', cat:'security', icon:'🌐', color:'c2', name:'URL Encoder/Decoder', desc:'Encode/decode URL strings' },
-  { id:'random', cat:'security', icon:'🎰', color:'c2', name:'Random Number Generator', desc:'Generate random numbers' },
-  // WEB/DEV
-  { id:'qr', cat:'web', icon:'📱', color:'c4', name:'QR Code Generator', desc:'Create QR from any text/URL' },
-  { id:'color', cat:'web', icon:'🎨', color:'c4', name:'Color Picker', desc:'Pick colors visually' },
-  { id:'hex2rgb', cat:'web', icon:'🖌️', color:'c4', name:'HEX ↔ RGB Converter', desc:'Convert color codes' },
-  { id:'json', cat:'web', icon:'{ }', color:'c4', name:'JSON Formatter', desc:'Pretty print & validate JSON' },
-  { id:'gradient', cat:'web', icon:'🌈', color:'c4', name:'CSS Gradient Generator', desc:'Generate CSS gradients' },
-  { id:'htmlenc', cat:'web', icon:'<>', color:'c4', name:'HTML Encoder/Decoder', desc:'Encode HTML entities' },
-  { id:'charcode', cat:'web', icon:'Ω', color:'c4', name:'ASCII / Char Code', desc:'Convert char to ASCII code' },
-  { id:'binary', cat:'web', icon:'01', color:'c4', name:'Binary Converter', desc:'Text to Binary & back' },
-  // CONVERTERS
-  { id:'length', cat:'convert', icon:'📏', color:'c5', name:'Length Converter', desc:'km, miles, cm, inches...' },
-  { id:'weight', cat:'convert', icon:'⚖️', color:'c5', name:'Weight Converter', desc:'kg, lbs, grams, oz...' },
-  { id:'temp', cat:'convert', icon:'🌡️', color:'c5', name:'Temperature Converter', desc:'°C, °F, Kelvin' },
-  { id:'speed', cat:'convert', icon:'🚀', color:'c5', name:'Speed Converter', desc:'km/h, mph, m/s...' },
-  { id:'area', cat:'convert', icon:'🗺️', color:'c5', name:'Area Converter', desc:'m², ft², acres...' },
-  { id:'volume', cat:'convert', icon:'🧪', color:'c5', name:'Volume Converter', desc:'liters, gallons, ml...' },
-  { id:'time', cat:'convert', icon:'⏱️', color:'c5', name:'Time Converter', desc:'sec, min, hours, days...' },
-  { id:'numbase', cat:'convert', icon:'🔢', color:'c5', name:'Number Base Converter', desc:'Decimal, Hex, Binary, Octal' },
-  // DATE/TIME
-  { id:'clock', cat:'datetime', icon:'🕐', color:'c6', name:'Digital Clock', desc:'Live clock & date' },
-  { id:'stopwatch', cat:'datetime', icon:'⏱️', color:'c6', name:'Stopwatch', desc:'Start, stop, lap timer' },
-  { id:'countdown', cat:'datetime', icon:'⏳', color:'c6', name:'Countdown Timer', desc:'Set a custom countdown' },
-  { id:'datediff', cat:'datetime', icon:'📅', color:'c6', name:'Date Difference', desc:'Days between two dates' },
-  { id:'unix', cat:'datetime', icon:'🖥️', color:'c6', name:'Unix Timestamp', desc:'Convert Unix timestamp' },
-  { id:'dayofweek', cat:'datetime', icon:'📆', color:'c6', name:'Day of Week Finder', desc:'What day was any date?' },
-  { id:'worldclock', cat:'datetime', icon:'🌍', color:'c6', name:'World Clock', desc:'Time in major cities' },
-  { id:'age2', cat:'datetime', icon:'🎉', color:'c6', name:'Next Birthday Countdown', desc:'Days until your birthday' },
-  // FUN
-  { id:'dice', cat:'fun', icon:'🎲', color:'c7', name:'Dice Roller', desc:'Roll 1-6 dice' },
-  { id:'coin', cat:'fun', icon:'🪙', color:'c7', name:'Coin Flip', desc:'Heads or Tails?' },
-  { id:'namegen', cat:'fun', icon:'✏️', color:'c7', name:'Username Generator', desc:'Random cool usernames' },
-  { id:'todo', cat:'fun', icon:'✅', color:'c7', name:'Quick Todo List', desc:'Simple task manager' },
-  { id:'rockpaper', cat:'fun', icon:'✊', color:'c7', name:'Rock Paper Scissors', desc:'Play against computer' },
-  { id:'quote', cat:'fun', icon:'💬', color:'c7', name:'Random Quote', desc:'Get inspiring quotes' },
-];
-
-// ── RENDER ───────────────────────────────────────────────────────────────────
-function renderTools(list) {
-  const grid = document.getElementById('toolsGrid');
-  if (!list.length) { grid.innerHTML = '<div class="no-results">😢 No tools found</div>'; return; }
-  grid.innerHTML = list.map(t => `
-    <div class="tool-card" id="card-${t.id}" data-cat="${t.cat}" data-name="${t.name.toLowerCase()}">
-      <div class="tool-card-header" onclick="toggleCard('${t.id}')">
-        <div class="tool-icon ${t.color}">${t.icon}</div>
-        <div>
-          <h3>${t.name}</h3>
-          <p>${t.desc}</p>
+ 
+<!-- TOOLS -->
+<div class="section" id="sec-tools">
+  <div class="search-wrap">
+    <input class="search-bar" id="toolSearch" placeholder="Search tools..." oninput="filterTools()">
+  </div>
+  <div class="cat-filter" id="catFilter"></div>
+  <div class="tools-grid" id="toolsGrid"></div>
+</div>
+ 
+<!-- AI CHAT -->
+<div class="section" id="sec-ai">
+  <h2 style="font-family:Orbitron;font-size:1.1rem;color:var(--accent);margin-bottom:1rem;">🤖 AI Assistant</h2>
+  <div class="chat-container">
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg ai">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-bubble">
+          Assalamu Alaikum! Main aapka AI Assistant hoon. Mujhse kuch bhi pooch sakte hain — math, writing, coding, general knowledge, ya koi bhi sawaal! 🚀
         </div>
       </div>
-      <div class="tool-card-body" id="body-${t.id}">
-        ${getToolHTML(t.id)}
-      </div>
+    </div>
+    <div class="typing" id="typingIndicator"></div>
+    <div class="chat-input-row">
+      <input class="inp chat-input" id="chatInput" placeholder="Kuch bhi poochein..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn" onclick="sendChat()">Send ➤</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- GAMES -->
+<div class="section" id="sec-games">
+  <h2 style="font-family:Orbitron;font-size:1.1rem;color:var(--accent3);margin-bottom:1rem;">🎮 Mini Games</h2>
+  <div class="games-grid" id="gamesGrid"></div>
+</div>
+ 
+</main>
+ 
+<!-- TOOL PANEL -->
+<div class="tool-panel" id="toolPanel">
+  <div class="panel-header">
+    <button class="back-btn" onclick="closeTool()">← Back</button>
+    <div class="panel-title" id="panelTitle"></div>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+</div>
+ 
+<!-- GAME PANEL -->
+<div class="tool-panel" id="gamePanel">
+  <div class="panel-header">
+    <button class="back-btn" onclick="closeGame()">← Back</button>
+    <div class="panel-title" id="gamePanelTitle"></div>
+  </div>
+  <div class="panel-body" id="gamePanelBody"></div>
+</div>
+ 
+<script>
+// ===== TOOLS DATA =====
+const tools = [
+  // Math & Numbers
+  {id:'calc',name:'Calculator',icon:'🧮',cat:'Math',desc:'Advanced calculator'},
+  {id:'percent',name:'Percentage',icon:'%',cat:'Math',desc:'Percentage calc'},
+  {id:'bmi',name:'BMI Calc',icon:'⚖️',cat:'Health',desc:'Body mass index'},
+  {id:'age',name:'Age Calc',icon:'🎂',cat:'Date',desc:'Calculate exact age'},
+  {id:'date_diff',name:'Date Diff',icon:'📅',cat:'Date',desc:'Days between dates'},
+  {id:'timer',name:'Timer/Stop',icon:'⏱️',cat:'Time',desc:'Stopwatch & timer'},
+  {id:'unit',name:'Unit Convert',icon:'📐',cat:'Math',desc:'Convert all units'},
+  {id:'temp',name:'Temp Convert',icon:'🌡️',cat:'Math',desc:'C/F/K converter'},
+  {id:'currency',name:'Currency',icon:'💱',cat:'Finance',desc:'Currency converter'},
+  {id:'loan',name:'Loan Calc',icon:'🏦',cat:'Finance',desc:'EMI calculator'},
+  // Text Tools
+  {id:'wordcount',name:'Word Count',icon:'📝',cat:'Text',desc:'Count words/chars'},
+  {id:'case',name:'Case Convert',icon:'🔤',cat:'Text',desc:'Upper/lower/title'},
+  {id:'reverse',name:'Text Reverse',icon:'🔄',cat:'Text',desc:'Reverse text'},
+  {id:'lorem',name:'Lorem Gen',icon:'📄',cat:'Text',desc:'Generate placeholder text'},
+  {id:'pw',name:'Password Gen',icon:'🔐',cat:'Security',desc:'Strong passwords'},
+  {id:'uuid',name:'UUID Gen',icon:'🆔',cat:'Dev',desc:'Generate UUIDs'},
+  {id:'base64e',name:'Base64 Enc',icon:'🔒',cat:'Dev',desc:'Encode to base64'},
+  {id:'base64d',name:'Base64 Dec',icon:'🔓',cat:'Dev',desc:'Decode from base64'},
+  {id:'json',name:'JSON Format',icon:'{ }',cat:'Dev',desc:'Format/validate JSON'},
+  {id:'hash',name:'Hash Text',icon:'#️⃣',cat:'Dev',desc:'Simple hash generator'},
+  // Color Tools
+  {id:'color',name:'Color Picker',icon:'🎨',cat:'Design',desc:'Color converter'},
+  {id:'gradient',name:'Gradient Gen',icon:'🌈',cat:'Design',desc:'CSS gradients'},
+  // Converter
+  {id:'numbase',name:'Number Base',icon:'🔢',cat:'Dev',desc:'Bin/Oct/Dec/Hex'},
+  {id:'roman',name:'Roman Nums',icon:'Ⅷ',cat:'Math',desc:'Roman numeral converter'},
+  {id:'morse',name:'Morse Code',icon:'📡',cat:'Text',desc:'Text to Morse'},
+  {id:'emoji',name:'Emoji Finder',icon:'😀',cat:'Text',desc:'Search emojis'},
+  // Health
+  {id:'calories',name:'Calories',icon:'🍎',cat:'Health',desc:'Calorie calculator'},
+  {id:'water',name:'Water Intake',icon:'💧',cat:'Health',desc:'Daily water goal'},
+  {id:'sleep',name:'Sleep Calc',icon:'😴',cat:'Health',desc:'Sleep time calc'},
+  // Finance
+  {id:'tip',name:'Tip Calc',icon:'💰',cat:'Finance',desc:'Calculate tips'},
+  {id:'discount',name:'Discount',icon:'🏷️',cat:'Finance',desc:'Discount calculator'},
+  {id:'tax',name:'Tax Calc',icon:'🧾',cat:'Finance',desc:'Tax calculator'},
+  // Utility
+  {id:'qr',name:'QR Code',icon:'▦',cat:'Utility',desc:'Generate QR codes'},
+  {id:'notes',name:'Quick Notes',icon:'📌',cat:'Utility',desc:'Save quick notes'},
+  {id:'todo',name:'To-Do List',icon:'✅',cat:'Utility',desc:'Task manager'},
+  {id:'clock',name:'World Clock',icon:'🕐',cat:'Time',desc:'Multiple timezones'},
+  {id:'alarm',name:'Alarm',icon:'⏰',cat:'Time',desc:'Set alarm'},
+  {id:'flip',name:'Coin Flip',icon:'🪙',cat:'Fun',desc:'Heads or tails'},
+  {id:'dice',name:'Dice Roll',icon:'🎲',cat:'Fun',desc:'Roll dice'},
+  {id:'random',name:'Random Num',icon:'🎰',cat:'Math',desc:'Random number gen'},
+  {id:'compass',name:'Compass',icon:'🧭',cat:'Utility',desc:'Digital compass'},
+  {id:'ruler',name:'Aspect Ratio',icon:'📏',cat:'Design',desc:'Aspect ratio calc'},
+  {id:'speed',name:'Speed Calc',icon:'🚗',cat:'Math',desc:'Speed/time/distance'},
+  {id:'gpa',name:'GPA Calc',icon:'🎓',cat:'Education',desc:'GPA calculator'},
+  {id:'grade',name:'Grade Calc',icon:'📊',cat:'Education',desc:'Grade percentage'},
+  {id:'fuel',name:'Fuel Cost',icon:'⛽',cat:'Finance',desc:'Trip fuel cost'},
+  {id:'paint',name:'Paint Area',icon:'🖌️',cat:'Math',desc:'Area to paint calc'},
+  {id:'recipe',name:'Recipe Scale',icon:'🍳',cat:'Utility',desc:'Scale recipes'},
+  {id:'timetable',name:'Study Plan',icon:'📚',cat:'Education',desc:'Study timetable'},
+  {id:'breathing',name:'Breathing',icon:'🌬️',cat:'Health',desc:'Breathing exercise'},
+  {id:'motivate',name:'Motivation',icon:'💪',cat:'Fun',desc:'Motivational quotes'},
+];
+ 
+const games = [
+  {id:'snake',name:'Snake',icon:'🐍',desc:'Classic snake game'},
+  {id:'memory',name:'Memory Match',icon:'🃏',desc:'Flip & match cards'},
+  {id:'quiz',name:'Quiz Master',icon:'❓',desc:'General knowledge quiz'},
+  {id:'wordguess',name:'Word Guess',icon:'🔤',desc:'Guess the hidden word'},
+  {id:'tictactoe',name:'Tic Tac Toe',icon:'⭕',desc:'Play vs computer'},
+];
+ 
+const cats = [...new Set(tools.map(t=>t.cat))];
+ 
+// ===== INIT =====
+function init() {
+  // Quick tools on home
+  const quick = tools.slice(0,12);
+  document.getElementById('quick-tools').innerHTML = quick.map(toolCard).join('');
+  // Tools grid
+  document.getElementById('toolsGrid').innerHTML = tools.map(toolCard).join('');
+  // Category filter
+  document.getElementById('catFilter').innerHTML =
+    `<button class="cat-btn active" onclick="filterCat('',this)">All</button>` +
+    cats.map(c=>`<button class="cat-btn" onclick="filterCat('${c}',this)">${c}</button>`).join('');
+  // Games
+  document.getElementById('gamesGrid').innerHTML = games.map(g=>`
+    <div class="game-card" onclick="openGame('${g.id}')">
+      <div class="game-icon">${g.icon}</div>
+      <div class="game-name">${g.name}</div>
+      <div class="game-desc">${g.desc}</div>
     </div>
   `).join('');
 }
-
-function toggleCard(id) {
-  const card = document.getElementById('card-'+id);
-  const wasOpen = card.classList.contains('open');
-  document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('open'));
-  if (!wasOpen) { card.classList.add('open'); initTool(id); }
+ 
+function toolCard(t) {
+  return `<div class="tool-card" onclick="openTool('${t.id}')">
+    <span class="tool-icon">${t.icon}</span>
+    <div class="tool-name">${t.name}</div>
+    <div class="tool-cat">${t.cat}</div>
+  </div>`;
 }
-
-let currentCat = 'all';
+ 
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+ 
 function filterCat(cat, btn) {
-  currentCat = cat;
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  applyFilters();
+  const filtered = cat ? tools.filter(t=>t.cat===cat) : tools;
+  document.getElementById('toolsGrid').innerHTML = filtered.map(toolCard).join('');
 }
-function filterTools() { applyFilters(); }
-function applyFilters() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  let list = tools;
-  if (currentCat !== 'all') list = list.filter(t => t.cat === currentCat);
-  if (q) list = list.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q));
-  renderTools(list);
+ 
+function filterTools() {
+  const q = document.getElementById('toolSearch').value.toLowerCase();
+  const filtered = tools.filter(t=>t.name.toLowerCase().includes(q)||t.cat.toLowerCase().includes(q));
+  document.getElementById('toolsGrid').innerHTML = filtered.map(toolCard).join('');
 }
-
-// ── TOOL HTML ─────────────────────────────────────────────────────────────────
-function getToolHTML(id) {
+ 
+// ===== TOOL PANELS =====
+function openTool(id) {
+  const t = tools.find(x=>x.id===id);
+  document.getElementById('panelTitle').textContent = t.icon+' '+t.name;
+  document.getElementById('panelBody').innerHTML = renderTool(id);
+  document.getElementById('toolPanel').classList.add('open');
+  if(id==='timer') initTimer();
+  if(id==='breathing') initBreathing();
+  if(id==='alarm') initAlarm();
+}
+function closeTool() {
+  document.getElementById('toolPanel').classList.remove('open');
+  clearInterval(timerInterval);
+}
+ 
+function renderTool(id) {
   switch(id) {
     case 'calc': return `
-      <div id="calcDisplay" style="background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-family:'Space Mono',monospace;font-size:1.4rem;text-align:right;margin-bottom:8px;color:#fff;min-height:48px;">0</div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-        ${['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.',null,'='].map(k=>k===null?`<button class="btn" style="background:var(--card2);" onclick="calcKey('0')" >0</button>`:`<button class="btn" style="background:${['='].includes(k)?'linear-gradient(135deg,var(--accent4),var(--accent2))':['÷','×','−','+'].includes(k)?'linear-gradient(135deg,var(--accent1),var(--accent2))':'var(--card2)'}" onclick="calcKey('${k}')">${k}</button>`).join('')}
+      <div id="calcDisp" class="result" style="font-size:1.5rem;text-align:right;min-height:50px">0</div>
+      <div class="row" style="gap:6px;margin-top:8px">
+        ${['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='].map(b=>`
+          <button class="btn btn-sm" style="flex:1;min-width:50px;padding:14px 0;font-size:1.1rem;
+            background:${['÷','×','−','+','='].includes(b)?'linear-gradient(135deg,var(--accent2),var(--accent))':'var(--card2)'};
+            border:1px solid var(--border);"
+            onclick="calcPress('${b}')">${b}</button>`).join('')}
       </div>`;
-    case 'age': return `<input type="date" id="ageDob" /><button class="btn" onclick="calcAge()">Calculate Age</button><div class="result" id="ageResult">—</div>`;
-    case 'bmi': return `<input type="number" id="bmiW" placeholder="Weight (kg)"><input type="number" id="bmiH" placeholder="Height (cm)"><button class="btn" onclick="calcBMI()">Calculate BMI</button><div class="result" id="bmiResult">—</div>`;
-    case 'pct': return `<input type="number" id="pctVal" placeholder="Value"><input type="number" id="pctOf" placeholder="Percentage %"><button class="btn" onclick="calcPct()">Calculate</button><div class="result" id="pctResult">—</div>`;
-    case 'emi': return `<input type="number" id="emiP" placeholder="Loan Amount (₹)"><input type="number" id="emiR" placeholder="Interest Rate (% p.a.)"><input type="number" id="emiN" placeholder="Tenure (months)"><button class="btn" onclick="calcEMI()">Calculate EMI</button><div class="result" id="emiResult">—</div>`;
-    case 'gst': return `<input type="number" id="gstAmt" placeholder="Amount"><select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select><button class="btn" onclick="calcGST()">Calculate GST</button><div class="result" id="gstResult">—</div>`;
-    case 'tip': return `<input type="number" id="tipBill" placeholder="Bill Amount"><input type="number" id="tipPct" placeholder="Tip %" value="10"><input type="number" id="tipPpl" placeholder="Number of People" value="1"><button class="btn" onclick="calcTip()">Calculate</button><div class="result" id="tipResult">—</div>`;
-    case 'discount': return `<input type="number" id="discPrice" placeholder="Original Price"><input type="number" id="discPct" placeholder="Discount %"><button class="btn" onclick="calcDiscount()">Calculate</button><div class="result" id="discResult">—</div>`;
-    case 'si': return `<input type="number" id="siP" placeholder="Principal Amount"><input type="number" id="siR" placeholder="Rate (% p.a.)"><input type="number" id="siT" placeholder="Time (years)"><button class="btn" onclick="calcSI()">Calculate</button><div class="result" id="siResult">—</div>`;
-    case 'sci': return `<input type="text" id="sciExpr" placeholder="e.g. sqrt(144) + 2^8"><button class="btn" onclick="calcSci()">Calculate</button><div class="result" id="sciResult">—</div><p style="font-size:0.75rem;color:var(--muted);margin-top:6px">Use: sqrt(), sin(), cos(), tan(), log(), PI, E, ^</p>`;
-    case 'wordcount': return `<textarea id="wcText" rows="4" placeholder="Type or paste text here..."></textarea><button class="btn" onclick="countWords()">Count</button><div class="result" id="wcResult">—</div>`;
-    case 'caseconv': return `<textarea id="caseText" rows="3" placeholder="Enter text..."></textarea><div class="row"><button class="btn" onclick="convertCase('upper')">UPPER</button><button class="btn" onclick="convertCase('lower')">lower</button><button class="btn" onclick="convertCase('title')">Title</button></div><div class="result" id="caseResult">—</div>`;
-    case 'lorem': return `<input type="number" id="loremN" placeholder="Number of paragraphs" value="1"><button class="btn" onclick="genLorem()">Generate</button><div class="result" id="loremResult" style="max-height:160px;overflow-y:auto">—</div>`;
-    case 'typetest': return `<div id="ttPrompt" style="background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:0.9rem;color:var(--muted);min-height:48px"></div><textarea id="ttInput" rows="3" placeholder="Start typing above sentence here..." oninput="checkTyping()"></textarea><div class="result" id="ttResult">Press 'Start' to begin</div><button class="btn" onclick="startTyping()">Start Test</button>`;
-    case 'fancy': return `<input type="text" id="fancyIn" placeholder="Enter text..."><button class="btn" onclick="genFancy()">Generate</button><div class="result" id="fancyResult">—</div>`;
-    case 'palindrome': return `<input type="text" id="palIn" placeholder="Enter word or sentence"><button class="btn" onclick="checkPalindrome()">Check</button><div class="result" id="palResult">—</div>`;
-    case 'reverse': return `<textarea id="revText" rows="3" placeholder="Enter text to reverse..."></textarea><button class="btn" onclick="reverseText()">Reverse</button><div class="result" id="revResult">—</div>`;
-    case 'duplicate': return `<textarea id="dupText" rows="4" placeholder="One item per line..."></textarea><button class="btn" onclick="removeDups()">Remove Duplicates</button><div class="result" id="dupResult">—</div>`;
-    case 'linecounter': return `<textarea id="lcText" rows="4" placeholder="Paste text here..."></textarea><button class="btn" onclick="countLines()">Count Lines</button><div class="result" id="lcResult">—</div>`;
-    case 'textsort': return `<textarea id="sortText" rows="4" placeholder="One item per line..."></textarea><div class="row"><button class="btn" onclick="sortLines('asc')">A→Z</button><button class="btn" onclick="sortLines('desc')">Z→A</button></div><div class="result" id="sortResult">—</div>`;
-    case 'passgen': return `<input type="number" id="passLen" value="16" placeholder="Length"><div style="margin:8px 0;font-size:0.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;"><label><input type="checkbox" id="passUpper" checked> Uppercase</label><label><input type="checkbox" id="passLower" checked> Lowercase</label><label><input type="checkbox" id="passNum" checked> Numbers</label><label><input type="checkbox" id="passSym" checked> Symbols</label></div><button class="btn" onclick="genPassword()">Generate Password</button><div class="result" id="passResult">—</div>`;
-    case 'passcheck': return `<input type="text" id="passCheckIn" placeholder="Enter password to check"><button class="btn" onclick="checkPass()">Check Strength</button><div class="result" id="passCheckResult">—</div>`;
-    case 'md5': return `<textarea id="md5In" rows="2" placeholder="Enter text..."></textarea><button class="btn" onclick="genMD5()">Generate MD5</button><div class="result" id="md5Result">—</div>`;
-    case 'base64': return `<textarea id="b64In" rows="3" placeholder="Enter text..."></textarea><div class="row"><button class="btn" onclick="b64Enc()">Encode</button><button class="btn" onclick="b64Dec()">Decode</button></div><div class="result" id="b64Result">—</div>`;
-    case 'urlenc': return `<textarea id="urlIn" rows="2" placeholder="Enter URL or text..."></textarea><div class="row"><button class="btn" onclick="urlEnc()">Encode</button><button class="btn" onclick="urlDec()">Decode</button></div><div class="result" id="urlResult">—</div>`;
-    case 'random': return `<input type="number" id="randMin" placeholder="Min" value="1"><input type="number" id="randMax" placeholder="Max" value="100"><button class="btn" onclick="genRandom()">Generate</button><div class="result" id="randResult">—</div>`;
-    case 'qr': return `<input type="text" id="qrText" placeholder="Enter URL or text..."><button class="btn" onclick="genQR()">Generate QR</button><div id="qrResult" style="text-align:center;margin-top:10px"></div>`;
-    case 'color': return `<input type="color" id="colorPick" value="#4361ee" style="width:100%;height:60px;border-radius:10px;border:none;cursor:pointer;background:none;padding:0" oninput="showColor()"><div class="result" id="colorResult">—</div>`;
-    case 'hex2rgb': return `<input type="text" id="hexIn" placeholder="#4361ee"><button class="btn" onclick="hex2rgb()">Convert HEX → RGB</button><input type="text" id="rgbIn" placeholder="rgb(67,97,238)"><button class="btn" onclick="rgb2hex()">Convert RGB → HEX</button><div class="result" id="hex2rgbResult">—</div>`;
-    case 'json': return `<textarea id="jsonIn" rows="5" placeholder='{"key":"value"}'></textarea><button class="btn" onclick="formatJSON()">Format JSON</button><div class="result" id="jsonResult" style="max-height:180px;overflow-y:auto">—</div>`;
-    case 'gradient': return `<div class="row"><input type="color" id="grad1" value="#f72585"><input type="color" id="grad2" value="#4361ee"></div><select id="gradDir"><option value="to right">→ Left to Right</option><option value="to bottom">↓ Top to Bottom</option><option value="135deg">↘ Diagonal</option></select><button class="btn" onclick="genGradient()">Generate</button><div id="gradPreview" style="height:60px;border-radius:10px;margin-top:8px"></div><div class="result" id="gradResult">—</div>`;
-    case 'htmlenc': return `<textarea id="htmlIn" rows="3" placeholder="Enter HTML or encoded text..."></textarea><div class="row"><button class="btn" onclick="htmlEnc()">Encode</button><button class="btn" onclick="htmlDec()">Decode</button></div><div class="result" id="htmlResult">—</div>`;
-    case 'charcode': return `<input type="text" id="charIn" placeholder="Enter character or number"><div class="row"><button class="btn" onclick="char2code()">Char → Code</button><button class="btn" onclick="code2char()">Code → Char</button></div><div class="result" id="charResult">—</div>`;
-    case 'binary': return `<textarea id="binIn" rows="2" placeholder="Enter text or binary..."></textarea><div class="row"><button class="btn" onclick="text2bin()">Text → Binary</button><button class="btn" onclick="bin2text()">Binary → Text</button></div><div class="result" id="binResult">—</div>`;
-    case 'length': return `<input type="number" id="lenVal" placeholder="Value"><select id="lenFrom"><option value="km">Kilometer</option><option value="m">Meter</option><option value="cm">Centimeter</option><option value="mm">Millimeter</option><option value="mi">Mile</option><option value="ft">Foot</option><option value="in">Inch</option></select><select id="lenTo"><option value="m">Meter</option><option value="km">Kilometer</option><option value="cm">Centimeter</option><option value="mm">Millimeter</option><option value="mi">Mile</option><option value="ft">Foot</option><option value="in">Inch</option></select><button class="btn" onclick="convertLength()">Convert</button><div class="result" id="lenResult">—</div>`;
-    case 'weight': return `<input type="number" id="wtVal" placeholder="Value"><select id="wtFrom"><option value="kg">Kilogram</option><option value="g">Gram</option><option value="lb">Pound</option><option value="oz">Ounce</option><option value="t">Tonne</option></select><select id="wtTo"><option value="g">Gram</option><option value="kg">Kilogram</option><option value="lb">Pound</option><option value="oz">Ounce</option><option value="t">Tonne</option></select><button class="btn" onclick="convertWeight()">Convert</button><div class="result" id="wtResult">—</div>`;
-    case 'temp': return `<input type="number" id="tempVal" placeholder="Temperature"><select id="tempFrom"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option><option value="k">Kelvin (K)</option></select><select id="tempTo"><option value="f">Fahrenheit (°F)</option><option value="c">Celsius (°C)</option><option value="k">Kelvin (K)</option></select><button class="btn" onclick="convertTemp()">Convert</button><div class="result" id="tempResult">—</div>`;
-    case 'speed': return `<input type="number" id="spdVal" placeholder="Speed"><select id="spdFrom"><option value="kmh">km/h</option><option value="mph">mph</option><option value="ms">m/s</option><option value="kn">Knots</option></select><select id="spdTo"><option value="mph">mph</option><option value="kmh">km/h</option><option value="ms">m/s</option><option value="kn">Knots</option></select><button class="btn" onclick="convertSpeed()">Convert</button><div class="result" id="spdResult">—</div>`;
-    case 'area': return `<input type="number" id="areaVal" placeholder="Area"><select id="areaFrom"><option value="m2">m²</option><option value="km2">km²</option><option value="ft2">ft²</option><option value="ac">Acre</option><option value="ha">Hectare</option></select><select id="areaTo"><option value="ft2">ft²</option><option value="m2">m²</option><option value="km2">km²</option><option value="ac">Acre</option><option value="ha">Hectare</option></select><button class="btn" onclick="convertArea()">Convert</button><div class="result" id="areaResult">—</div>`;
-    case 'volume': return `<input type="number" id="volVal" placeholder="Volume"><select id="volFrom"><option value="l">Liter</option><option value="ml">Milliliter</option><option value="gal">Gallon (US)</option><option value="fl">Fluid Oz</option><option value="cup">Cup</option></select><select id="volTo"><option value="ml">Milliliter</option><option value="l">Liter</option><option value="gal">Gallon (US)</option><option value="fl">Fluid Oz</option><option value="cup">Cup</option></select><button class="btn" onclick="convertVolume()">Convert</button><div class="result" id="volResult">—</div>`;
-    case 'time': return `<input type="number" id="timeVal" placeholder="Time"><select id="timeFrom"><option value="s">Seconds</option><option value="min">Minutes</option><option value="h">Hours</option><option value="d">Days</option><option value="wk">Weeks</option></select><select id="timeTo"><option value="min">Minutes</option><option value="s">Seconds</option><option value="h">Hours</option><option value="d">Days</option><option value="wk">Weeks</option></select><button class="btn" onclick="convertTime()">Convert</button><div class="result" id="timeResult">—</div>`;
-    case 'numbase': return `<input type="text" id="nbVal" placeholder="Enter number"><select id="nbFrom"><option value="10">Decimal (Base 10)</option><option value="2">Binary (Base 2)</option><option value="8">Octal (Base 8)</option><option value="16">Hexadecimal (Base 16)</option></select><select id="nbTo"><option value="2">Binary</option><option value="16">Hexadecimal</option><option value="8">Octal</option><option value="10">Decimal</option></select><button class="btn" onclick="convertBase()">Convert</button><div class="result" id="nbResult">—</div>`;
-    case 'clock': return `<div class="result" id="clockResult" style="font-size:1.6rem;text-align:center;color:#fff">--:--:--</div>`;
-    case 'stopwatch': return `<div class="result" id="swDisplay" style="font-size:1.8rem;text-align:center;color:#fff">00:00.000</div><div class="row"><button class="btn" id="swBtn" onclick="swToggle()">▶ Start</button><button class="btn secondary" onclick="swReset()">↺ Reset</button></div><div id="swLaps" style="max-height:100px;overflow-y:auto;margin-top:6px"></div>`;
-    case 'countdown': return `<input type="number" id="cdMin" placeholder="Minutes" value="5"><button class="btn" id="cdBtn" onclick="cdToggle()">▶ Start</button><div class="result" id="cdResult" style="font-size:1.8rem;text-align:center;color:#fff">05:00</div>`;
-    case 'datediff': return `<input type="date" id="dd1"><input type="date" id="dd2"><button class="btn" onclick="calcDateDiff()">Calculate</button><div class="result" id="ddResult">—</div>`;
-    case 'unix': return `<input type="number" id="unixIn" placeholder="Unix timestamp"><button class="btn" onclick="unixConvert()">Convert to Date</button><button class="btn secondary" onclick="unixNow()">Get Current Timestamp</button><div class="result" id="unixResult">—</div>`;
-    case 'dayofweek': return `<input type="date" id="dowIn"><button class="btn" onclick="getDOW()">Find Day</button><div class="result" id="dowResult">—</div>`;
-    case 'worldclock': return `<div class="result" id="wcResult" style="line-height:2">Loading...</div>`;
-    case 'age2': return `<input type="date" id="bdayIn"><button class="btn" onclick="nextBday()">Calculate</button><div class="result" id="bdayResult">—</div>`;
-    case 'dice': return `<input type="number" id="diceN" placeholder="Number of dice" value="1" min="1" max="6"><button class="btn" onclick="rollDice()">🎲 Roll!</button><div class="result" id="diceResult" style="font-size:2rem;text-align:center;letter-spacing:8px">—</div>`;
-    case 'coin': return `<button class="btn" onclick="flipCoin()">🪙 Flip Coin</button><div class="result" id="coinResult" style="font-size:2rem;text-align:center">—</div>`;
-    case 'namegen': return `<button class="btn" onclick="genUsername()">Generate Username</button><div class="result" id="nameResult">—</div>`;
-    case 'todo': return `<div class="row"><input type="text" id="todoIn" placeholder="Add task..." onkeydown="if(event.key==='Enter')addTodo()"><button class="btn" style="width:auto;padding:10px 16px" onclick="addTodo()">+</button></div><div id="todoList" style="max-height:200px;overflow-y:auto"></div>`;
-    case 'rockpaper': return `<div style="text-align:center"><p style="margin-bottom:12px;color:var(--muted)">Choose your move:</p><div class="row" style="justify-content:center"><button class="btn" style="width:auto;font-size:1.5rem;padding:12px 16px" onclick="playRPS('✊')">✊</button><button class="btn" style="width:auto;font-size:1.5rem;padding:12px 16px" onclick="playRPS('✋')">✋</button><button class="btn" style="width:auto;font-size:1.5rem;padding:12px 16px" onclick="playRPS('✌️')">✌️</button></div><div class="result" id="rpsResult" style="text-align:center">—</div></div>`;
-    case 'quote': return `<button class="btn" onclick="getQuote()">Get Random Quote</button><div class="result" id="quoteResult" style="text-align:center;font-style:italic">—</div>`;
-    default: return `<div class="result">Coming soon!</div>`;
+ 
+    case 'percent': return `
+      <label>Value</label><input class="inp" id="pv" type="number" placeholder="100">
+      <label>Percentage</label><input class="inp" id="pp" type="number" placeholder="20">
+      <button class="btn" onclick="
+        const r=(+document.getElementById('pv').value*(+document.getElementById('pp').value)/100);
+        document.getElementById('presult').innerHTML='<b>Result: '+r.toFixed(2)+'</b><br>'+
+        document.getElementById('pv').value+' × '+document.getElementById('pp').value+'% = '+r;
+      ">Calculate</button>
+      <div class="result" id="presult"></div>`;
+ 
+    case 'bmi': return `
+      <label>Weight (kg)</label><input class="inp" id="bw" type="number" placeholder="70">
+      <label>Height (cm)</label><input class="inp" id="bh" type="number" placeholder="170">
+      <button class="btn" onclick="
+        const w=+document.getElementById('bw').value,h=+document.getElementById('bh').value/100;
+        const bmi=(w/(h*h)).toFixed(1);
+        const cat=bmi<18.5?'Underweight':bmi<25?'Normal ✅':bmi<30?'Overweight':'Obese';
+        document.getElementById('bmir').innerHTML='BMI: <b>'+bmi+'</b><br>Category: <b>'+cat+'</b>';
+      ">Calculate BMI</button>
+      <div class="result" id="bmir"></div>`;
+ 
+    case 'age': return `
+      <label>Date of Birth</label><input class="inp" id="dob" type="date">
+      <button class="btn" onclick="
+        const d=new Date(document.getElementById('dob').value),n=new Date();
+        let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth();
+        if(m<0||m===0&&n.getDate()<d.getDate()){y--;m+=12;}
+        document.getElementById('ager').innerHTML='Age: <b>'+y+' years, '+Math.abs(m)+' months</b>';
+      ">Calculate Age</button>
+      <div class="result" id="ager"></div>`;
+ 
+    case 'date_diff': return `
+      <label>Start Date</label><input class="inp" id="sd" type="date">
+      <label>End Date</label><input class="inp" id="ed" type="date">
+      <button class="btn" onclick="
+        const d1=new Date(document.getElementById('sd').value);
+        const d2=new Date(document.getElementById('ed').value);
+        const diff=Math.abs(d2-d1);
+        const days=Math.floor(diff/86400000);
+        document.getElementById('ddr').innerHTML='Difference: <b>'+days+' days</b> ('+Math.floor(days/7)+' weeks)';
+      ">Calculate</button>
+      <div class="result" id="ddr"></div>`;
+ 
+    case 'timer': return `
+      <div style="text-align:center">
+        <div id="timerDisplay" style="font-family:Orbitron;font-size:3rem;color:var(--accent);padding:1rem">00:00:00</div>
+        <div class="row" style="justify-content:center;gap:8px">
+          <button class="btn" id="timerStartBtn" onclick="timerToggle()">▶ Start</button>
+          <button class="btn" onclick="timerReset()">↺ Reset</button>
+        </div>
+        <h3 style="margin-top:1.5rem;margin-bottom:0.5rem;font-size:0.9rem;color:var(--text2)">⏲️ Countdown</h3>
+        <div class="row" style="justify-content:center">
+          <input class="inp col" id="cdMin" type="number" placeholder="Minutes" style="max-width:120px">
+          <input class="inp col" id="cdSec" type="number" placeholder="Seconds" style="max-width:120px">
+          <button class="btn" onclick="startCountdown()">Start</button>
+        </div>
+        <div id="cdDisplay" style="font-family:Orbitron;font-size:2rem;color:var(--accent3);padding:0.5rem"></div>
+      </div>`;
+ 
+    case 'unit': return `
+      <label>Value</label><input class="inp" id="uv" type="number" placeholder="1">
+      <label>Category</label>
+      <select class="inp" id="ucat" onchange="updateUnits()">
+        <option>Length</option><option>Weight</option><option>Volume</option><option>Area</option>
+      </select>
+      <div class="row">
+        <div class="col"><label>From</label><select class="inp" id="ufrom"></select></div>
+        <div class="col"><label>To</label><select class="inp" id="uto"></select></div>
+      </div>
+      <button class="btn" onclick="convertUnit()">Convert</button>
+      <div class="result" id="uresult"></div>`;
+ 
+    case 'temp': return `
+      <label>Temperature</label><input class="inp" id="tv" type="number" placeholder="100">
+      <label>From</label>
+      <select class="inp" id="tfrom">
+        <option>Celsius</option><option>Fahrenheit</option><option>Kelvin</option>
+      </select>
+      <button class="btn" onclick="convertTemp()">Convert</button>
+      <div class="result" id="tresult"></div>`;
+ 
+    case 'wordcount': return `
+      <textarea class="inp" id="wct" placeholder="Type or paste text here..." style="min-height:150px"></textarea>
+      <button class="btn" onclick="
+        const t=document.getElementById('wct').value;
+        const w=t.trim()?t.trim().split(/\s+/).length:0;
+        document.getElementById('wcr').innerHTML='Words: <b>'+w+'</b> | Chars: <b>'+t.length+'</b> | Chars (no spaces): <b>'+t.replace(/\s/g,'').length+'</b> | Lines: <b>'+t.split('\n').length+'</b>';
+      ">Count</button>
+      <div class="result" id="wcr"></div>`;
+ 
+    case 'case': return `
+      <textarea class="inp" id="cct" placeholder="Enter text..." style="min-height:100px"></textarea>
+      <div class="row">
+        <button class="btn btn-sm" onclick="cconv('upper')">UPPER</button>
+        <button class="btn btn-sm" onclick="cconv('lower')">lower</button>
+        <button class="btn btn-sm" onclick="cconv('title')">Title</button>
+        <button class="btn btn-sm" onclick="cconv('sentence')">Sentence</button>
+        <button class="btn btn-sm" onclick="cconv('camel')">camelCase</button>
+      </div>
+      <div class="result" id="ccr"></div>`;
+ 
+    case 'reverse': return `
+      <textarea class="inp" id="rev" placeholder="Enter text..." style="min-height:80px"></textarea>
+      <div class="row">
+        <button class="btn btn-sm" onclick="document.getElementById('revr').textContent=document.getElementById('rev').value.split('').reverse().join('')">Reverse Chars</button>
+        <button class="btn btn-sm" onclick="document.getElementById('revr').textContent=document.getElementById('rev').value.split(' ').reverse().join(' ')">Reverse Words</button>
+      </div>
+      <div class="result" id="revr"></div>`;
+ 
+    case 'pw': return `
+      <label>Length: <span id="pwlen">16</span></label>
+      <input type="range" class="inp" min="8" max="64" value="16" oninput="document.getElementById('pwlen').textContent=this.value" id="pwslider">
+      <div class="row">
+        <label><input type="checkbox" id="pwup" checked> Uppercase</label>&nbsp;
+        <label><input type="checkbox" id="pwlo" checked> Lowercase</label>&nbsp;
+        <label><input type="checkbox" id="pwnum" checked> Numbers</label>&nbsp;
+        <label><input type="checkbox" id="pwsym" checked> Symbols</label>
+      </div>
+      <button class="btn" onclick="genPw()">Generate</button>
+      <div class="result" id="pwr" style="font-family:Orbitron;font-size:1.1rem;word-break:break-all"></div>
+      <button class="btn btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('pwr').textContent);alert('Copied!')">Copy</button>`;
+ 
+    case 'uuid': return `
+      <button class="btn" onclick="
+        const u='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{
+          const r=Math.random()*16|0;return(c==='x'?r:r&0x3|0x8).toString(16);
+        });document.getElementById('uuidr').textContent=u;">Generate UUID</button>
+      <div class="result" id="uuidr" style="font-family:Orbitron"></div>
+      <button class="btn btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('uuidr').textContent);alert('Copied!')">Copy</button>`;
+ 
+    case 'base64e': return `
+      <textarea class="inp" id="b64i" placeholder="Enter text to encode..." style="min-height:80px"></textarea>
+      <button class="btn" onclick="document.getElementById('b64r').textContent=btoa(document.getElementById('b64i').value)">Encode</button>
+      <div class="result" id="b64r" style="word-break:break-all"></div>`;
+ 
+    case 'base64d': return `
+      <textarea class="inp" id="b64di" placeholder="Enter base64 to decode..." style="min-height:80px"></textarea>
+      <button class="btn" onclick="try{document.getElementById('b64dr').textContent=atob(document.getElementById('b64di').value.trim())}catch(e){document.getElementById('b64dr').textContent='Invalid base64!'}">Decode</button>
+      <div class="result" id="b64dr"></div>`;
+ 
+    case 'json': return `
+      <textarea class="inp" id="jsonin" placeholder='{"key":"value"}' style="min-height:120px"></textarea>
+      <button class="btn" onclick="try{document.getElementById('jsonout').textContent=JSON.stringify(JSON.parse(document.getElementById('jsonin').value),null,2)}catch(e){document.getElementById('jsonout').textContent='Invalid JSON: '+e.message}">Format</button>
+      <pre class="result" id="jsonout" style="white-space:pre-wrap"></pre>`;
+ 
+    case 'color': return `
+      <label>Pick a Color</label>
+      <input type="color" class="inp" id="colorPick" value="#00f5ff" oninput="updateColor()" style="height:50px;cursor:pointer">
+      <div class="result" id="colorResult"></div>`;
+ 
+    case 'gradient': return `
+      <div class="row">
+        <div class="col"><label>Color 1</label><input type="color" class="inp" id="gc1" value="#7c3aed" style="height:45px;cursor:pointer"></div>
+        <div class="col"><label>Color 2</label><input type="color" class="inp" id="gc2" value="#00f5ff" style="height:45px;cursor:pointer"></div>
+      </div>
+      <label>Direction</label>
+      <select class="inp" id="gdir">
+        <option>to right</option><option>to bottom</option><option>135deg</option><option>to bottom right</option>
+      </select>
+      <button class="btn" onclick="
+        const c1=document.getElementById('gc1').value,c2=document.getElementById('gc2').value,dir=document.getElementById('gdir').value;
+        const css='background: linear-gradient('+dir+', '+c1+', '+c2+')';
+        document.getElementById('grprev').style.cssText=css+';height:80px;border-radius:8px;margin-bottom:8px';
+        document.getElementById('grcss').textContent=css+';';
+      ">Generate</button>
+      <div id="grprev" style="height:80px;border-radius:8px;background:linear-gradient(to right,#7c3aed,#00f5ff);margin:8px 0"></div>
+      <div class="result" id="grcss">background: linear-gradient(to right, #7c3aed, #00f5ff);</div>`;
+ 
+    case 'numbase': return `
+      <label>Number</label><input class="inp" id="nbv" type="text" placeholder="Enter number...">
+      <label>From Base</label>
+      <select class="inp" id="nbfrom">
+        <option value="10">Decimal (10)</option>
+        <option value="2">Binary (2)</option>
+        <option value="8">Octal (8)</option>
+        <option value="16">Hex (16)</option>
+      </select>
+      <button class="btn" onclick="
+        const n=parseInt(document.getElementById('nbv').value,+document.getElementById('nbfrom').value);
+        document.getElementById('nbr').innerHTML='Binary: <b>'+n.toString(2)+'</b><br>Octal: <b>'+n.toString(8)+'</b><br>Decimal: <b>'+n.toString(10)+'</b><br>Hex: <b>'+n.toString(16).toUpperCase()+'</b>';
+      ">Convert</button>
+      <div class="result" id="nbr"></div>`;
+ 
+    case 'roman': return `
+      <label>Number (1-3999)</label><input class="inp" id="romn" type="number" placeholder="2024">
+      <div class="row">
+        <button class="btn" onclick="
+          const n=+document.getElementById('romn').value;
+          const v=[1000,900,500,400,100,90,50,40,10,9,5,4,1];
+          const r=['M','CM','D','CD','C','XC','L','XL','X','IX','V','IV','I'];
+          let res='',num=n;
+          v.forEach((val,i)=>{while(num>=val){res+=r[i];num-=val;}});
+          document.getElementById('romr').textContent=res||'Invalid';
+        ">To Roman</button>
+        <button class="btn" onclick="
+          const s=document.getElementById('romn').value.toUpperCase();
+          const map={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+          let res=0;
+          for(let i=0;i<s.length;i++){
+            const cur=map[s[i]],next=map[s[i+1]];
+            if(next&&cur<next){res+=next-cur;i++;}else res+=cur;
+          }
+          document.getElementById('romr').textContent=res||'Invalid';
+        ">From Roman</button>
+      </div>
+      <div class="result" id="romr"></div>`;
+ 
+    case 'morse': return `
+      <textarea class="inp" id="morsei" placeholder="Enter text..." style="min-height:80px"></textarea>
+      <button class="btn" onclick="toMorse()">Text → Morse</button>
+      <button class="btn" onclick="fromMorse()">Morse → Text</button>
+      <div class="result" id="morser" style="font-family:monospace;font-size:1.1rem"></div>`;
+ 
+    case 'lorem': return `
+      <label>Number of paragraphs</label>
+      <input class="inp" id="loremn" type="number" value="2" min="1" max="10">
+      <button class="btn" onclick="genLorem()">Generate</button>
+      <textarea class="result" id="loremr" readonly style="min-height:150px;width:100%;resize:vertical"></textarea>`;
+ 
+    case 'currency': return `
+      <label>Amount</label><input class="inp" id="camt" type="number" placeholder="100" value="1">
+      <div class="row">
+        <div class="col"><label>From</label>
+        <select class="inp" id="cfrom">
+          <option>USD</option><option>EUR</option><option>GBP</option><option>PKR</option><option>NPR</option><option>INR</option><option>AED</option><option>SAR</option>
+        </select></div>
+        <div class="col"><label>To</label>
+        <select class="inp" id="cto">
+          <option>PKR</option><option>NPR</option><option>USD</option><option>EUR</option><option>INR</option><option>GBP</option><option>AED</option><option>SAR</option>
+        </select></div>
+      </div>
+      <button class="btn" onclick="convertCurrency()">Convert</button>
+      <div class="result" id="curresult"></div>
+      <small style="color:var(--text2)">Note: Approximate rates for reference only</small>`;
+ 
+    case 'loan': return `
+      <label>Principal Amount</label><input class="inp" id="lp" type="number" placeholder="100000">
+      <label>Interest Rate (% per year)</label><input class="inp" id="lr" type="number" placeholder="12" step="0.1">
+      <label>Tenure (months)</label><input class="inp" id="lt" type="number" placeholder="24">
+      <button class="btn" onclick="calcLoan()">Calculate EMI</button>
+      <div class="result" id="lresult"></div>`;
+ 
+    case 'tip': return `
+      <label>Bill Amount</label><input class="inp" id="ta" type="number" placeholder="500">
+      <label>Tip %</label><input class="inp" id="tp" type="number" placeholder="15" value="15">
+      <label>Split between</label><input class="inp" id="ts" type="number" placeholder="1" value="1">
+      <button class="btn" onclick="
+        const a=+document.getElementById('ta').value,p=+document.getElementById('tp').value,s=+document.getElementById('ts').value;
+        const tip=a*p/100,total=a+tip,per=(total/s);
+        document.getElementById('tipresult').innerHTML='Tip: <b>'+tip.toFixed(2)+'</b><br>Total: <b>'+total.toFixed(2)+'</b><br>Per person: <b>'+per.toFixed(2)+'</b>';
+      ">Calculate</button>
+      <div class="result" id="tipresult"></div>`;
+ 
+    case 'discount': return `
+      <label>Original Price</label><input class="inp" id="dp" type="number" placeholder="1000">
+      <label>Discount %</label><input class="inp" id="dd" type="number" placeholder="20">
+      <button class="btn" onclick="
+        const p=+document.getElementById('dp').value,d=+document.getElementById('dd').value;
+        const save=p*d/100,final=p-save;
+        document.getElementById('discr').innerHTML='Save: <b>'+save.toFixed(2)+'</b><br>Final Price: <b>'+final.toFixed(2)+'</b>';
+      ">Calculate</button>
+      <div class="result" id="discr"></div>`;
+ 
+    case 'tax': return `
+      <label>Amount</label><input class="inp" id="taxamt" type="number" placeholder="1000">
+      <label>Tax Rate %</label><input class="inp" id="taxrate" type="number" placeholder="17">
+      <button class="btn" onclick="
+        const a=+document.getElementById('taxamt').value,r=+document.getElementById('taxrate').value;
+        const tax=a*r/100;
+        document.getElementById('taxr').innerHTML='Tax: <b>'+tax.toFixed(2)+'</b><br>Total: <b>'+(a+tax).toFixed(2)+'</b><br>Tax-excl: <b>'+(a/(1+r/100)).toFixed(2)+'</b>';
+      ">Calculate</button>
+      <div class="result" id="taxr"></div>`;
+ 
+    case 'calories': return `
+      <label>Gender</label>
+      <select class="inp" id="cgen"><option>Male</option><option>Female</option></select>
+      <div class="row">
+        <div class="col"><label>Age</label><input class="inp" id="cage" type="number" placeholder="25"></div>
+        <div class="col"><label>Weight (kg)</label><input class="inp" id="cwt" type="number" placeholder="70"></div>
+        <div class="col"><label>Height (cm)</label><input class="inp" id="cht" type="number" placeholder="170"></div>
+      </div>
+      <label>Activity Level</label>
+      <select class="inp" id="cact">
+        <option value="1.2">Sedentary (no exercise)</option>
+        <option value="1.375">Light (1-3 days/week)</option>
+        <option value="1.55">Moderate (3-5 days/week)</option>
+        <option value="1.725">Active (6-7 days/week)</option>
+      </select>
+      <button class="btn" onclick="calcCalories()">Calculate</button>
+      <div class="result" id="calresult"></div>`;
+ 
+    case 'water': return `
+      <label>Weight (kg)</label><input class="inp" id="wkw" type="number" placeholder="70">
+      <button class="btn" onclick="
+        const w=+document.getElementById('wkw').value;
+        const ml=w*35;
+        document.getElementById('waterr').innerHTML='Daily Water: <b>'+ml+'ml</b> ('+( ml/1000).toFixed(1)+'L)<br>Glasses (250ml): <b>'+Math.round(ml/250)+'</b>';
+      ">Calculate</button>
+      <div class="result" id="waterr"></div>`;
+ 
+    case 'sleep': return `
+      <label>Bedtime (when you want to sleep)</label>
+      <input class="inp" id="sleepi" type="time" value="22:00">
+      <button class="btn" onclick="
+        const t=document.getElementById('sleepi').value.split(':');
+        const base=new Date();base.setHours(+t[0],+t[1],0);
+        const times=[1,2,3,4,5,6].map(i=>{
+          const d=new Date(base.getTime()+(i*90*60000));
+          return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+        });
+        document.getElementById('sleepr').innerHTML='Wake up at: <br>'+times.map((t,i)=>'<span class=\'badge\'>'+t+' ('+(i+1)+' cycles)</span>').join(' ');
+      ">Calculate Wake Times</button>
+      <div class="result" id="sleepr"></div>`;
+ 
+    case 'qr': return `
+      <label>Text / URL</label>
+      <input class="inp" id="qrtext" placeholder="https://example.com" value="https://example.com">
+      <button class="btn" onclick="genQR()">Generate QR</button>
+      <div id="qrresult" style="text-align:center;margin-top:1rem"></div>`;
+ 
+    case 'notes': return `
+      <textarea class="inp" id="notesarea" placeholder="Type your notes here..." style="min-height:200px">${localStorage.getItem('quicknotes')||''}</textarea>
+      <div class="row">
+        <button class="btn" onclick="localStorage.setItem('quicknotes',document.getElementById('notesarea').value);alert('Saved!')">💾 Save</button>
+        <button class="btn" onclick="document.getElementById('notesarea').value='';localStorage.removeItem('quicknotes')">🗑️ Clear</button>
+        <button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('notesarea').value)">📋 Copy</button>
+      </div>`;
+ 
+    case 'todo': return `
+      <div class="row">
+        <input class="inp" id="todoin" placeholder="Add a task..." style="flex:1" onkeydown="if(event.key==='Enter')addTodo()">
+        <button class="btn" onclick="addTodo()">+Add</button>
+      </div>
+      <div id="todolist" style="margin-top:1rem"></div>`;
+ 
+    case 'clock': return `
+      <div id="worldclock" class="result"></div>
+      <script>
+        function updateClocks(){
+          const zones=[
+            {name:'Karachi / Islamabad',tz:'Asia/Karachi'},
+            {name:'Kathmandu',tz:'Asia/Kathmandu'},
+            {name:'New Delhi',tz:'Asia/Kolkata'},
+            {name:'Dubai',tz:'Asia/Dubai'},
+            {name:'London',tz:'Europe/London'},
+            {name:'New York',tz:'America/New_York'},
+            {name:'Tokyo',tz:'Asia/Tokyo'},
+          ];
+          document.getElementById('worldclock').innerHTML=zones.map(z=>{
+            const t=new Date().toLocaleTimeString('en-US',{timeZone:z.tz,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+            return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border)"><span>'+z.name+'</span><b style="color:var(--accent);font-family:Orbitron">'+t+'</b></div>';
+          }).join('');
+        }
+        updateClocks();setInterval(updateClocks,1000);
+      <\/script>`;
+ 
+    case 'flip': return `
+      <div style="text-align:center;padding:2rem">
+        <div id="coinDisplay" style="font-size:8rem;cursor:pointer;transition:all 0.5s" onclick="flipCoin()">🪙</div>
+        <div id="coinResult" style="font-size:1.5rem;margin-top:1rem;color:var(--accent);font-family:Orbitron"></div>
+        <button class="btn" onclick="flipCoin()">Flip Coin</button>
+      </div>`;
+ 
+    case 'dice': return `
+      <div style="text-align:center;padding:2rem">
+        <label>Number of dice: <span id="dicecount">1</span></label>
+        <input type="range" class="inp" min="1" max="6" value="1" oninput="document.getElementById('dicecount').textContent=this.value" id="dicenum">
+        <div id="diceDisplay" style="font-size:4rem;margin:1rem;letter-spacing:1rem;cursor:pointer" onclick="rollDice()">🎲</div>
+        <div id="diceResult" style="font-family:Orbitron;color:var(--accent3);font-size:1.2rem"></div>
+        <button class="btn" onclick="rollDice()">Roll!</button>
+      </div>`;
+ 
+    case 'random': return `
+      <div class="row">
+        <div class="col"><label>Min</label><input class="inp" id="rmin" type="number" value="1"></div>
+        <div class="col"><label>Max</label><input class="inp" id="rmax" type="number" value="100"></div>
+      </div>
+      <button class="btn" onclick="
+        const mn=+document.getElementById('rmin').value,mx=+document.getElementById('rmax').value;
+        const r=Math.floor(Math.random()*(mx-mn+1))+mn;
+        document.getElementById('randr').innerHTML='Random Number: <b style=\'font-family:Orbitron;font-size:2rem;color:var(--accent)\'>'+r+'</b>';
+      ">Generate</button>
+      <div class="result" id="randr"></div>`;
+ 
+    case 'speed': return `
+      <label>What do you know?</label>
+      <select class="inp" id="smode">
+        <option value="speed">Speed → Time & Distance</option>
+        <option value="time">Time → Speed & Distance</option>
+        <option value="dist">Distance → Speed & Time</option>
+      </select>
+      <div class="row">
+        <div class="col"><label>Speed (km/h)</label><input class="inp" id="sv" type="number" placeholder="60"></div>
+        <div class="col"><label>Time (hours)</label><input class="inp" id="stv" type="number" placeholder="2"></div>
+        <div class="col"><label>Distance (km)</label><input class="inp" id="sdv" type="number" placeholder="120"></div>
+      </div>
+      <button class="btn" onclick="
+        const s=+document.getElementById('sv').value,t=+document.getElementById('stv').value,d=+document.getElementById('sdv').value;
+        let r='';
+        if(s&&t) r='Distance: <b>'+(s*t).toFixed(2)+' km</b>';
+        else if(s&&d) r='Time: <b>'+(d/s).toFixed(2)+' hours</b>';
+        else if(t&&d) r='Speed: <b>'+(d/t).toFixed(2)+' km/h</b>';
+        document.getElementById('speedr').innerHTML=r||'Enter 2 values';
+      ">Calculate</button>
+      <div class="result" id="speedr"></div>`;
+ 
+    case 'gpa': return `
+      <div id="gparows">
+        <div class="row gparow"><input class="inp" placeholder="Course name" style="flex:2"><input class="inp" type="number" placeholder="Grade (0-4)" step="0.1" style="flex:1"><input class="inp" type="number" placeholder="Credits" style="flex:1"></div>
+      </div>
+      <button class="btn btn-sm" onclick="
+        const d=document.createElement('div');d.className='row gparow';
+        d.innerHTML='<input class=\'inp\' placeholder=\'Course name\' style=\'flex:2\'><input class=\'inp\' type=\'number\' placeholder=\'Grade\' step=\'0.1\' style=\'flex:1\'><input class=\'inp\' type=\'number\' placeholder=\'Credits\' style=\'flex:1\'>';
+        document.getElementById('gparows').appendChild(d);
+      ">+ Add Course</button>
+      <button class="btn" onclick="calcGPA()">Calculate GPA</button>
+      <div class="result" id="gpar"></div>`;
+ 
+    case 'grade': return `
+      <label>Marks Obtained</label><input class="inp" id="gm" type="number" placeholder="75">
+      <label>Total Marks</label><input class="inp" id="gmt" type="number" placeholder="100">
+      <button class="btn" onclick="
+        const m=+document.getElementById('gm').value,t=+document.getElementById('gmt').value;
+        const p=(m/t*100).toFixed(1);
+        const g=p>=90?'A+':p>=80?'A':p>=70?'B':p>=60?'C':p>=50?'D':'F';
+        document.getElementById('grader').innerHTML='Percentage: <b>'+p+'%</b><br>Grade: <b style=\'font-size:1.5rem\'>'+g+'</b>';
+      ">Calculate</button>
+      <div class="result" id="grader"></div>`;
+ 
+    case 'fuel': return `
+      <div class="row">
+        <div class="col"><label>Distance (km)</label><input class="inp" id="fdist" type="number" placeholder="100"></div>
+        <div class="col"><label>Mileage (km/L)</label><input class="inp" id="fml" type="number" placeholder="12"></div>
+        <div class="col"><label>Price/Liter</label><input class="inp" id="fprice" type="number" placeholder="270"></div>
+      </div>
+      <button class="btn" onclick="
+        const d=+document.getElementById('fdist').value,ml=+document.getElementById('fml').value,p=+document.getElementById('fprice').value;
+        const liters=d/ml,cost=liters*p;
+        document.getElementById('fuelr').innerHTML='Fuel needed: <b>'+liters.toFixed(2)+'L</b><br>Total cost: <b>'+cost.toFixed(2)+'</b>';
+      ">Calculate</button>
+      <div class="result" id="fuelr"></div>`;
+ 
+    case 'breathing': return `
+      <div style="text-align:center;padding:1rem">
+        <div id="breathCircle" style="width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--accent),var(--accent2));margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:700;transition:transform 2s">Tap Start</div>
+        <div id="breathLabel" style="font-family:Orbitron;margin-top:1rem;font-size:1.2rem;color:var(--accent)"></div>
+        <button class="btn" id="breathBtn" onclick="startBreathing()">Start 4-7-8 Breathing</button>
+      </div>`;
+ 
+    case 'motivate': return `
+      <div style="text-align:center;padding:1rem">
+        <div id="quoteDisplay" class="result" style="font-size:1.1rem;line-height:1.7;min-height:100px"></div>
+        <button class="btn" onclick="showQuote()">Next Quote 🌟</button>
+      </div>
+      <script>
+        const quotes=[
+          "Mushkilat aaney ka matlab hai tum uss ke layaq ho.","Kal se behtar aaj bano.",
+          "Khwab bado, koshish karo, haar mat mano.","Success ka raasta mushkil zaroor hai, impossible nahi.",
+          "Ek kadam aaj, ek kadam kal — yahi safar hai.","Jo haar nahi maanta woh kabhi haarta nahi.",
+          "Barish ke baad hi dhanak nazar aata hai.","Your best days are ahead of you.",
+          "Keep going. Everything you need will come to you.","Dream big. Start small. Act now.",
+        ];
+        function showQuote(){
+          document.getElementById('quoteDisplay').textContent=quotes[Math.floor(Math.random()*quotes.length)];
+        }
+        showQuote();
+      <\/script>`;
+ 
+    case 'paint': return `
+      <label>Room Length (ft)</label><input class="inp" id="pl" type="number" placeholder="12">
+      <label>Room Width (ft)</label><input class="inp" id="pw2" type="number" placeholder="10">
+      <label>Room Height (ft)</label><input class="inp" id="ph" type="number" placeholder="9">
+      <label>Coverage per gallon (sq ft)</label><input class="inp" id="pc" type="number" placeholder="350" value="350">
+      <button class="btn" onclick="
+        const l=+document.getElementById('pl').value,w=+document.getElementById('pw2').value,h=+document.getElementById('ph').value,c=+document.getElementById('pc').value;
+        const area=2*(l+w)*h;
+        const gallons=(area/c);
+        document.getElementById('paintr').innerHTML='Wall Area: <b>'+area.toFixed(1)+' sq ft</b><br>Paint needed: <b>'+gallons.toFixed(2)+' gallons</b>';
+      ">Calculate</button>
+      <div class="result" id="paintr"></div>`;
+ 
+    case 'recipe': return `
+      <label>Original Servings</label><input class="inp" id="ros" type="number" placeholder="4">
+      <label>Desired Servings</label><input class="inp" id="rds" type="number" placeholder="6">
+      <label>Ingredient Amount</label><input class="inp" id="ria" type="number" placeholder="200">
+      <label>Unit</label><input class="inp" id="riu" placeholder="grams">
+      <button class="btn" onclick="
+        const os=+document.getElementById('ros').value,ds=+document.getElementById('rds').value,ia=+document.getElementById('ria').value,iu=document.getElementById('riu').value;
+        const result=(ia*ds/os);
+        document.getElementById('reciper').innerHTML='For '+ds+' servings: <b>'+result.toFixed(1)+' '+iu+'</b>';
+      ">Scale</button>
+      <div class="result" id="reciper"></div>`;
+ 
+    case 'emoji': return `
+      <input class="inp" id="emojiSearch" placeholder="Search emoji..." oninput="searchEmoji()">
+      <div id="emojiGrid" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;max-height:300px;overflow-y:auto"></div>
+      <script>
+        const emojis=['😀','😁','😂','🤣','😃','😄','😅','😆','😉','😊','😋','😎','😍','🥰','😘','🤩','🤗','🤔','😐','😑','😶','😏','😒','🙄','😬','😌','😔','😪','🤤','😴','😷','🤒','🤕','🤢','🤮','🥴','🥵','🥶','🥳','🤠','😈','👿','💀','☠️','💩','🤡','👻','👽','🎃','😺','😸','😹','❤️','🧡','💛','💚','💙','💜','🖤','💔','❣️','💕','💞','💓','💗','💖','💝','💘','✊','👊','🤜','🤛','👏','🙌','👐','🤲','🤝','🙏','✌️','🤞','🤟','🤙','👈','👉','👆','👇','☝️','👍','👎','✋','🤚','👋','🤙','💪','🦾','🖕','✍️','🤳','💅','👄','👅','🦷','👂','🦻','👃','👣','👁️','👀','🧠','🦴','🦶','🦵','🦾','🦿','💈','🩺','💊','🩹','🏥','🌍','🌎','🌏','🌐','🗺️','🧭','🌋','🏔️','⛰️','🗻','🏕️','🏖️','🏜️','🏝️','🏞️','🌅','🌄','🌠','🎇','🎆','🌃','🌆','🌇','🌉'];
+        function searchEmoji(){
+          const q=document.getElementById('emojiSearch').value;
+          const show=emojis.slice(0,60);
+          document.getElementById('emojiGrid').innerHTML=show.map(e=>
+            '<span onclick="navigator.clipboard.writeText(\''+e+'\');document.getElementById(\'emojiSearch\').placeholder=\'Copied: '+e+'\'" title="Click to copy" style="font-size:1.8rem;cursor:pointer;padding:4px">'+e+'</span>'
+          ).join('');
+        }
+        searchEmoji();
+      <\/script>`;
+ 
+    case 'compass': return `
+      <div style="text-align:center;padding:1rem">
+        <div id="compassDisplay" style="font-size:5rem;transition:transform 0.5s">🧭</div>
+        <div id="compassDir" style="font-family:Orbitron;font-size:1.5rem;color:var(--accent);margin:1rem">Tap to activate</div>
+        <button class="btn" onclick="startCompass()">Activate Compass</button>
+      </div>`;
+ 
+    case 'alarm': return `
+      <label>Set Alarm Time</label>
+      <input class="inp" id="alarmtime" type="time">
+      <input class="inp" id="alarmlabel" placeholder="Alarm label (optional)">
+      <button class="btn" onclick="setAlarm()">Set Alarm</button>
+      <div class="result" id="alarmstatus"></div>
+      <div id="alarmlist"></div>`;
+ 
+    case 'ruler': return `
+      <div class="row">
+        <div class="col"><label>Width</label><input class="inp" id="arw" type="number" placeholder="1920"></div>
+        <div class="col"><label>Height</label><input class="inp" id="arh" type="number" placeholder="1080"></div>
+      </div>
+      <button class="btn" onclick="
+        const w=+document.getElementById('arw').value,h=+document.getElementById('arh').value;
+        const g=(a,b)=>b===0?a:g(b,a%b);
+        const d=g(w,h);
+        document.getElementById('arr').innerHTML='Ratio: <b>'+(w/d)+':'+(h/d)+'</b>';
+      ">Calculate Ratio</button>
+      <div class="result" id="arr"></div>`;
+ 
+    case 'hash': return `
+      <textarea class="inp" id="hashi" placeholder="Enter text..." style="min-height:80px"></textarea>
+      <button class="btn" onclick="simpleHash()">Generate Hash</button>
+      <div class="result" id="hashr" style="font-family:monospace;word-break:break-all"></div>`;
+ 
+    case 'timetable': return `
+      <label>Your subjects (comma separated)</label>
+      <input class="inp" id="subjects" placeholder="Math, English, Science, History">
+      <label>Study hours per day</label>
+      <input class="inp" id="shours" type="number" placeholder="4" value="4">
+      <button class="btn" onclick="genTimetable()">Generate Plan</button>
+      <div class="result" id="ttresult"></div>`;
+ 
+    default: return `<div class="result">Tool "${id}" coming soon! 🚀</div>`;
   }
 }
-
-// ── TOOL LOGIC ────────────────────────────────────────────────────────────────
-let calcExpr = '0';
-function calcKey(k) {
-  const d = document.getElementById('calcDisplay');
-  if (k==='C') { calcExpr='0'; d.textContent='0'; return; }
-  if (k==='=') { try { calcExpr = String(eval(calcExpr.replace('÷','/').replace('×','*').replace('−','-'))); } catch(e) { calcExpr='Error'; } d.textContent=calcExpr; return; }
-  if (k==='±') { calcExpr = calcExpr.startsWith('-') ? calcExpr.slice(1) : '-'+calcExpr; d.textContent=calcExpr; return; }
-  if (k==='%') { calcExpr = String(parseFloat(calcExpr)/100); d.textContent=calcExpr; return; }
-  if (calcExpr==='0' && !'÷×−+.'.includes(k)) calcExpr=k; else calcExpr+=k;
-  d.textContent=calcExpr;
+ 
+// ===== TOOL LOGIC =====
+let calcVal='',calcOp='',calcPrev='';
+function calcPress(btn){
+  const d=document.getElementById('calcDisp');
+  if(btn==='C'){calcVal='';calcOp='';calcPrev='';d.textContent='0';}
+  else if(btn==='⌫'){calcVal=calcVal.slice(0,-1)||'0';d.textContent=calcVal;}
+  else if(btn==='±'){calcVal=String(-parseFloat(calcVal)||0);d.textContent=calcVal;}
+  else if(btn==='%'){calcVal=String(parseFloat(calcVal)/100);d.textContent=calcVal;}
+  else if(['÷','×','−','+'].includes(btn)){
+    calcPrev=calcVal;calcOp=btn;calcVal='';
+  }
+  else if(btn==='='){
+    const a=parseFloat(calcPrev),b=parseFloat(calcVal);
+    let r=0;
+    if(calcOp==='÷')r=a/b; else if(calcOp==='×')r=a*b; else if(calcOp==='−')r=a-b; else r=a+b;
+    calcVal=String(parseFloat(r.toFixed(10)));d.textContent=calcVal;calcOp='';
+  }
+  else{calcVal=(calcVal==='0'?'':calcVal)+btn;d.textContent=calcVal;}
 }
-function calcAge() {
-  const dob = new Date(document.getElementById('ageDob').value);
-  const now = new Date();
-  let y = now.getFullYear()-dob.getFullYear(), m = now.getMonth()-dob.getMonth(), d2 = now.getDate()-dob.getDate();
-  if (d2<0) { m--; } if (m<0) { y--; m+=12; }
-  document.getElementById('ageResult').textContent = `Age: ${y} years, ${Math.abs(m)} months`;
+ 
+function convertTemp(){
+  const v=+document.getElementById('tv').value,f=document.getElementById('tfrom').value;
+  let c,fahr,k;
+  if(f==='Celsius'){c=v;fahr=v*9/5+32;k=v+273.15;}
+  else if(f==='Fahrenheit'){fahr=v;c=(v-32)*5/9;k=c+273.15;}
+  else{k=v;c=v-273.15;fahr=c*9/5+32;}
+  document.getElementById('tresult').innerHTML=`Celsius: <b>${c.toFixed(2)}°C</b><br>Fahrenheit: <b>${fahr.toFixed(2)}°F</b><br>Kelvin: <b>${k.toFixed(2)}K</b>`;
 }
-function calcBMI() {
-  const w=+document.getElementById('bmiW').value, h=+document.getElementById('bmiH').value/100;
-  const bmi=(w/(h*h)).toFixed(1);
-  const cat = bmi<18.5?'Underweight':bmi<25?'Normal':bmi<30?'Overweight':'Obese';
-  document.getElementById('bmiResult').textContent = `BMI: ${bmi} — ${cat}`;
+ 
+const unitData={
+  Length:{Meter:1,Kilometer:0.001,Mile:0.000621371,Foot:3.28084,Inch:39.3701,Centimeter:100,Millimeter:1000,Yard:1.09361},
+  Weight:{Kilogram:1,Gram:1000,Pound:2.20462,Ounce:35.274,Ton:0.001,Milligram:1000000},
+  Volume:{Liter:1,Milliliter:1000,Gallon:0.264172,Cup:4.22675,Tablespoon:67.628,Fluid_Oz:33.814},
+  Area:{SqMeter:1,SqKilometer:1e-6,SqFoot:10.7639,SqInch:1550,Acre:0.000247105,Hectare:0.0001},
+};
+function updateUnits(){
+  const cat=document.getElementById('ucat').value;
+  const units=Object.keys(unitData[cat]);
+  const opts=units.map(u=>`<option>${u}</option>`).join('');
+  document.getElementById('ufrom').innerHTML=opts;
+  document.getElementById('uto').innerHTML=opts;
 }
-function calcPct() {
-  const v=+document.getElementById('pctVal').value, p=+document.getElementById('pctOf').value;
-  document.getElementById('pctResult').textContent = `${p}% of ${v} = ${(v*p/100).toFixed(2)}`;
+function convertUnit(){
+  const cat=document.getElementById('ucat').value,v=+document.getElementById('uv').value;
+  const f=document.getElementById('ufrom').value,t=document.getElementById('uto').value;
+  const r=v/unitData[cat][f]*unitData[cat][t];
+  document.getElementById('uresult').innerHTML=`${v} ${f} = <b>${r.toFixed(6)} ${t}</b>`;
 }
-function calcEMI() {
-  const P=+document.getElementById('emiP').value, r=(+document.getElementById('emiR').value/12/100), n=+document.getElementById('emiN').value;
-  const emi = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
-  document.getElementById('emiResult').textContent = `Monthly EMI: ₹${emi.toFixed(2)}\nTotal Payment: ₹${(emi*n).toFixed(2)}`;
-}
-function calcGST() {
-  const a=+document.getElementById('gstAmt').value, r=+document.getElementById('gstRate').value;
-  document.getElementById('gstResult').textContent = `GST (${r}%): ₹${(a*r/100).toFixed(2)}\nTotal: ₹${(a+a*r/100).toFixed(2)}`;
-}
-function calcTip() {
-  const b=+document.getElementById('tipBill').value, t=+document.getElementById('tipPct').value, p=+document.getElementById('tipPpl').value;
-  document.getElementById('tipResult').textContent = `Tip: ₹${(b*t/100).toFixed(2)}\nTotal: ₹${(b+b*t/100).toFixed(2)}\nPer person: ₹${((b+b*t/100)/p).toFixed(2)}`;
-}
-function calcDiscount() {
-  const p=+document.getElementById('discPrice').value, d2=+document.getElementById('discPct').value;
-  document.getElementById('discResult').textContent = `Discount: ₹${(p*d2/100).toFixed(2)}\nFinal Price: ₹${(p-p*d2/100).toFixed(2)}`;
-}
-function calcSI() {
-  const P=+document.getElementById('siP').value, r=+document.getElementById('siR').value, t=+document.getElementById('siT').value;
-  const si=(P*r*t)/100;
-  const ci=P*Math.pow(1+r/100,t)-P;
-  document.getElementById('siResult').textContent = `Simple Interest: ₹${si.toFixed(2)}\nCompound Interest: ₹${ci.toFixed(2)}`;
-}
-function calcSci() {
-  try {
-    let e = document.getElementById('sciExpr').value
-      .replace(/\^/g,'**').replace(/sqrt/g,'Math.sqrt').replace(/sin/g,'Math.sin')
-      .replace(/cos/g,'Math.cos').replace(/tan/g,'Math.tan').replace(/log/g,'Math.log10')
-      .replace(/PI/g,'Math.PI').replace(/E/g,'Math.E');
-    document.getElementById('sciResult').textContent = eval(e);
-  } catch(e) { document.getElementById('sciResult').textContent = 'Invalid expression'; }
-}
-function countWords() {
-  const t = document.getElementById('wcText').value.trim();
-  const words = t ? t.split(/\s+/).length : 0;
-  document.getElementById('wcResult').textContent = `Words: ${words} | Characters: ${t.length} | Characters (no space): ${t.replace(/\s/g,'').length}`;
-}
-function convertCase(type) {
-  let t = document.getElementById('caseText').value;
-  if (type==='upper') t=t.toUpperCase();
-  else if (type==='lower') t=t.toLowerCase();
-  else t=t.replace(/\w\S*/g,w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase());
-  document.getElementById('caseResult').textContent = t;
-}
-const loremSentences = ["Lorem ipsum dolor sit amet, consectetur adipiscing elit.","Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.","Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.","Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.","Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia."];
-function genLorem() {
-  const n=+document.getElementById('loremN').value;
+ 
+function cconv(type){
+  const t=document.getElementById('cct').value;
   let r='';
-  for(let i=0;i<n;i++) r+=loremSentences.sort(()=>Math.random()-0.5).slice(0,3).join(' ')+'\n\n';
-  document.getElementById('loremResult').textContent=r.trim();
+  if(type==='upper') r=t.toUpperCase();
+  else if(type==='lower') r=t.toLowerCase();
+  else if(type==='title') r=t.replace(/\b\w/g,c=>c.toUpperCase());
+  else if(type==='sentence') r=t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();
+  else if(type==='camel') r=t.toLowerCase().replace(/\s+(.)/g,(m,c)=>c.toUpperCase());
+  document.getElementById('ccr').textContent=r;
 }
-let ttStart, ttTimeout;
-const ttSentences = ["The quick brown fox jumps over the lazy dog.","Pack my box with five dozen liquor jugs.","How vexingly quick daft zebras jump!"];
-function startTyping() {
-  const s = ttSentences[Math.floor(Math.random()*ttSentences.length)];
-  document.getElementById('ttPrompt').textContent = s;
-  document.getElementById('ttInput').value = '';
-  document.getElementById('ttResult').textContent = 'Start typing...';
-  ttStart = null;
-}
-function checkTyping() {
-  const inp = document.getElementById('ttInput').value;
-  if (!ttStart && inp.length===1) ttStart = Date.now();
-  const target = document.getElementById('ttPrompt').textContent;
-  if (inp === target) {
-    const mins = (Date.now()-ttStart)/60000;
-    const wpm = Math.round((target.split(' ').length)/mins);
-    document.getElementById('ttResult').textContent = `✅ Done! Speed: ${wpm} WPM`;
-  }
-}
-function genFancy() {
-  const t = document.getElementById('fancyIn').value;
-  const styles = [
-    s=>[...s].map(c=>'𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇'['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)]||c).join(''),
-    s=>[...s].map(c=>'ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ'['ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.indexOf(c)]||c).join(''),
-  ];
-  document.getElementById('fancyResult').textContent = styles.map(fn=>fn(t)).join('\n');
-}
-function checkPalindrome() {
-  const t = document.getElementById('palIn').value.toLowerCase().replace(/[^a-z0-9]/g,'');
-  const r = t === t.split('').reverse().join('');
-  document.getElementById('palResult').textContent = r ? '✅ Yes! It is a palindrome.' : '❌ No, not a palindrome.';
-}
-function reverseText() { document.getElementById('revResult').textContent = document.getElementById('revText').value.split('').reverse().join(''); }
-function removeDups() {
-  const lines = document.getElementById('dupText').value.split('\n');
-  const unique = [...new Set(lines)];
-  document.getElementById('dupResult').textContent = `Removed ${lines.length-unique.length} duplicates:\n${unique.join('\n')}`;
-}
-function countLines() { document.getElementById('lcResult').textContent = `Lines: ${document.getElementById('lcText').value.split('\n').length}`; }
-function sortLines(dir) {
-  const lines = document.getElementById('sortText').value.split('\n');
-  lines.sort(dir==='desc'?(a,b)=>b.localeCompare(a):(a,b)=>a.localeCompare(b));
-  document.getElementById('sortResult').textContent = lines.join('\n');
-}
-function genPassword() {
-  const len=+document.getElementById('passLen').value||16;
+ 
+function genPw(){
+  const len=+document.getElementById('pwslider').value;
   let chars='';
-  if(document.getElementById('passUpper').checked) chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  if(document.getElementById('passLower').checked) chars+='abcdefghijklmnopqrstuvwxyz';
-  if(document.getElementById('passNum').checked) chars+='0123456789';
-  if(document.getElementById('passSym').checked) chars+='!@#$%^&*()_+-=[]{}|;:,.<>?';
-  if(!chars) { document.getElementById('passResult').textContent='Select at least one option'; return; }
-  let pass='';
-  for(let i=0;i<len;i++) pass+=chars[Math.floor(Math.random()*chars.length)];
-  document.getElementById('passResult').textContent=pass;
+  if(document.getElementById('pwup').checked) chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if(document.getElementById('pwlo').checked) chars+='abcdefghijklmnopqrstuvwxyz';
+  if(document.getElementById('pwnum').checked) chars+='0123456789';
+  if(document.getElementById('pwsym').checked) chars+='!@#$%^&*()-_=+[]{}|;:,.<>?';
+  if(!chars){alert('Select at least one!');return;}
+  let pw='';
+  for(let i=0;i<len;i++) pw+=chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('pwr').textContent=pw;
 }
-function checkPass() {
-  const p=document.getElementById('passCheckIn').value;
-  let s=0,msg=[];
-  if(p.length>=8) s++; else msg.push('min 8 chars');
-  if(/[A-Z]/.test(p)) s++; else msg.push('uppercase');
-  if(/[a-z]/.test(p)) s++; else msg.push('lowercase');
-  if(/[0-9]/.test(p)) s++; else msg.push('numbers');
-  if(/[^A-Za-z0-9]/.test(p)) s++; else msg.push('symbols');
-  const labels=['Very Weak','Weak','Fair','Strong','Very Strong'];
-  document.getElementById('passCheckResult').textContent=`Strength: ${labels[s-1]||'Very Weak'}\nMissing: ${msg.join(', ')||'Nothing!'}`;
+ 
+const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+function toMorse(){ const t=document.getElementById('morsei').value.toUpperCase(); document.getElementById('morser').textContent=t.split('').map(c=>MORSE[c]||c===' '?'/ ':c).join(' '); }
+function fromMorse(){ const m=document.getElementById('morsei').value; const rev=Object.fromEntries(Object.entries(MORSE).map(([k,v])=>[v,k])); document.getElementById('morser').textContent=m.split(' / ').map(w=>w.split(' ').map(c=>rev[c]||c).join('')).join(' '); }
+ 
+function genLorem(){
+  const n=+document.getElementById('loremn').value;
+  const p=["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.","Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.","Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis.","At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores quas molestias.","Nam libero tempore cum soluta nobis eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus omnis voluptas assumenda est."];
+  let res='';for(let i=0;i<n;i++) res+=p[i%p.length]+'\n\n';
+  document.getElementById('loremr').value=res.trim();
 }
-function genMD5() {
-  // Simple MD5-like hash
-  const str = document.getElementById('md5In').value;
-  let hash = 0;
-  for(let i=0;i<str.length;i++) { const c=str.charCodeAt(i); hash=((hash<<5)-hash)+c; hash|=0; }
-  const hex = (hash>>>0).toString(16).padStart(8,'0');
-  document.getElementById('md5Result').textContent = (hex+hex+hex+hex).slice(0,32);
+ 
+const RATES_TO_USD={USD:1,EUR:0.92,GBP:0.79,PKR:278,NPR:133,INR:83.5,AED:3.67,SAR:3.75};
+function convertCurrency(){
+  const a=+document.getElementById('camt').value;
+  const f=document.getElementById('cfrom').value,t=document.getElementById('cto').value;
+  const r=a/RATES_TO_USD[f]*RATES_TO_USD[t];
+  document.getElementById('curresult').innerHTML=`${a} ${f} ≈ <b>${r.toFixed(2)} ${t}</b>`;
 }
-function b64Enc() { try { document.getElementById('b64Result').textContent=btoa(unescape(encodeURIComponent(document.getElementById('b64In').value))); } catch(e) { document.getElementById('b64Result').textContent='Error'; } }
-function b64Dec() { try { document.getElementById('b64Result').textContent=decodeURIComponent(escape(atob(document.getElementById('b64In').value))); } catch(e) { document.getElementById('b64Result').textContent='Invalid base64'; } }
-function urlEnc() { document.getElementById('urlResult').textContent=encodeURIComponent(document.getElementById('urlIn').value); }
-function urlDec() { try { document.getElementById('urlResult').textContent=decodeURIComponent(document.getElementById('urlIn').value); } catch(e) { document.getElementById('urlResult').textContent='Invalid'; } }
-function genRandom() {
-  const min=+document.getElementById('randMin').value, max=+document.getElementById('randMax').value;
-  document.getElementById('randResult').textContent=Math.floor(Math.random()*(max-min+1))+min;
+ 
+function calcLoan(){
+  const p=+document.getElementById('lp').value,r=+document.getElementById('lr').value/12/100,n=+document.getElementById('lt').value;
+  const emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total=emi*n,interest=total-p;
+  document.getElementById('lresult').innerHTML=`EMI: <b>${emi.toFixed(2)}</b><br>Total Amount: <b>${total.toFixed(2)}</b><br>Total Interest: <b>${interest.toFixed(2)}</b>`;
 }
-function genQR() {
-  const t=encodeURIComponent(document.getElementById('qrText').value||'https://example.com');
-  document.getElementById('qrResult').innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${t}" style="border-radius:8px;border:4px solid var(--border)">`;
+ 
+function calcCalories(){
+  const g=document.getElementById('cgen').value,a=+document.getElementById('cage').value;
+  const w=+document.getElementById('cwt').value,h=+document.getElementById('cht').value;
+  const act=+document.getElementById('cact').value;
+  const bmr=g==='Male'?88.36+13.4*w+4.8*h-5.7*a:447.6+9.25*w+3.1*h-4.3*a;
+  const tdee=bmr*act;
+  document.getElementById('calresult').innerHTML=`BMR: <b>${Math.round(bmr)} cal/day</b><br>TDEE: <b>${Math.round(tdee)} cal/day</b><br>For weight loss: <b>${Math.round(tdee-500)} cal/day</b><br>For weight gain: <b>${Math.round(tdee+500)} cal/day</b>`;
 }
-function showColor() {
+ 
+function updateColor(){
   const c=document.getElementById('colorPick').value;
   const r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);
-  document.getElementById('colorResult').textContent=`HEX: ${c}\nRGB: rgb(${r}, ${g}, ${b})\nHSL: ${hexToHSL(c)}`;
+  document.getElementById('colorResult').innerHTML=`<div style="height:60px;background:${c};border-radius:6px;margin-bottom:8px"></div>HEX: <b>${c}</b><br>RGB: <b>rgb(${r},${g},${b})</b><br>HSL: see CSS`;
 }
-function hexToHSL(hex){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;const max=Math.max(r,g,b),min=Math.min(r,g,b);let h,s,l=(max+min)/2;if(max===min){h=s=0}else{const d=max-min;s=l>0.5?d/(2-max-min):d/(max+min);switch(max){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;case b:h=(r-g)/d+4;break}h/=6}return`hsl(${Math.round(h*360)}, ${Math.round(s*100)}%, ${Math.round(l*100)})%`}
-function hex2rgb() {
-  const h=document.getElementById('hexIn').value.replace('#','');
-  const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
-  document.getElementById('hex2rgbResult').textContent=`rgb(${r}, ${g}, ${b})`;
+ 
+function flipCoin(){
+  const r=Math.random()>0.5;
+  document.getElementById('coinDisplay').style.transform='rotateY(720deg)';
+  setTimeout(()=>{
+    document.getElementById('coinDisplay').textContent=r?'🟡':'⚪';
+    document.getElementById('coinResult').textContent=r?'HEADS!':'TAILS!';
+    document.getElementById('coinDisplay').style.transform='';
+  },500);
 }
-function rgb2hex() {
-  const m=document.getElementById('rgbIn').value.match(/(\d+),\s*(\d+),\s*(\d+)/);
-  if(m) document.getElementById('hex2rgbResult').textContent='#'+[m[1],m[2],m[3]].map(v=>parseInt(v).toString(16).padStart(2,'0')).join('');
+ 
+const DICE_FACES=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+function rollDice(){
+  const n=+document.getElementById('dicenum').value;
+  let total=0,faces='';
+  for(let i=0;i<n;i++){const r=Math.floor(Math.random()*6)+1;total+=r;faces+=DICE_FACES[r]+' ';}
+  document.getElementById('diceDisplay').textContent=faces;
+  document.getElementById('diceResult').textContent='Total: '+total;
 }
-function formatJSON() {
-  try { document.getElementById('jsonResult').textContent=JSON.stringify(JSON.parse(document.getElementById('jsonIn').value),null,2); }
-  catch(e) { document.getElementById('jsonResult').textContent='Invalid JSON: '+e.message; }
+ 
+function genQR(){
+  const text=encodeURIComponent(document.getElementById('qrtext').value||'hello');
+  const url=`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${text}&bgcolor=10112a&color=00f5ff`;
+  document.getElementById('qrresult').innerHTML=`<img src="${url}" style="border-radius:8px;border:2px solid var(--accent)">`;
 }
-function genGradient() {
-  const c1=document.getElementById('grad1').value, c2=document.getElementById('grad2').value, dir=document.getElementById('gradDir').value;
-  const css=`linear-gradient(${dir}, ${c1}, ${c2})`;
-  document.getElementById('gradPreview').style.background=css;
-  document.getElementById('gradResult').textContent=`background: ${css};`;
+ 
+let todos=JSON.parse(localStorage.getItem('todos')||'[]');
+function addTodo(){
+  const v=document.getElementById('todoin').value.trim();
+  if(!v) return;
+  todos.push({text:v,done:false,id:Date.now()});
+  localStorage.setItem('todos',JSON.stringify(todos));
+  document.getElementById('todoin').value='';
+  renderTodos();
 }
-function htmlEnc() { const t=document.createElement('textarea'); t.textContent=document.getElementById('htmlIn').value; document.getElementById('htmlResult').textContent=t.innerHTML; }
-function htmlDec() { const t=document.createElement('textarea'); t.innerHTML=document.getElementById('htmlIn').value; document.getElementById('htmlResult').textContent=t.value; }
-function char2code() { document.getElementById('charResult').textContent=document.getElementById('charIn').value.charCodeAt(0); }
-function code2char() { document.getElementById('charResult').textContent=String.fromCharCode(+document.getElementById('charIn').value); }
-function text2bin() { document.getElementById('binResult').textContent=[...document.getElementById('binIn').value].map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' '); }
-function bin2text() { document.getElementById('binResult').textContent=document.getElementById('binIn').value.split(' ').map(b=>String.fromCharCode(parseInt(b,2))).join(''); }
-const lenF={km:1000,m:1,cm:0.01,mm:0.001,mi:1609.344,ft:0.3048,in:0.0254};
-const wtF={kg:1,g:0.001,lb:0.453592,oz:0.0283495,t:1000};
-const spdF={kmh:1,mph:1.60934,ms:3.6,kn:1.852};
-const areaF={m2:1,km2:1e6,ft2:0.0929,ac:4046.86,ha:10000};
-const volF={l:1,ml:0.001,gal:3.78541,fl:0.0295735,cup:0.236588};
-const timeF={s:1,min:60,h:3600,d:86400,wk:604800};
-function conv(v,fF,tF,res) { document.getElementById(res).textContent=((v*fF/tF).toFixed(6)).replace(/\.?0+$/,''); }
-function convertLength(){conv(+document.getElementById('lenVal').value,lenF[document.getElementById('lenFrom').value],lenF[document.getElementById('lenTo').value],'lenResult');}
-function convertWeight(){conv(+document.getElementById('wtVal').value,wtF[document.getElementById('wtFrom').value],wtF[document.getElementById('wtTo').value],'wtResult');}
-function convertTemp(){
-  const v=+document.getElementById('tempVal').value, f=document.getElementById('tempFrom').value, t=document.getElementById('tempTo').value;
-  let r;
-  if(f==='c'&&t==='f') r=v*9/5+32;
-  else if(f==='f'&&t==='c') r=(v-32)*5/9;
-  else if(f==='c'&&t==='k') r=v+273.15;
-  else if(f==='k'&&t==='c') r=v-273.15;
-  else if(f==='f'&&t==='k') r=(v-32)*5/9+273.15;
-  else if(f==='k'&&t==='f') r=(v-273.15)*9/5+32;
-  else r=v;
-  document.getElementById('tempResult').textContent=r.toFixed(2);
+function renderTodos(){
+  document.getElementById('todolist').innerHTML=todos.map((t,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--card2);border-radius:6px;margin:4px 0;border:1px solid var(--border)">
+      <input type="checkbox" ${t.done?'checked':''} onchange="todos[${i}].done=this.checked;localStorage.setItem('todos',JSON.stringify(todos));renderTodos()">
+      <span style="${t.done?'text-decoration:line-through;opacity:0.5':''}flex:1">${t.text}</span>
+      <button onclick="todos.splice(${i},1);localStorage.setItem('todos',JSON.stringify(todos));renderTodos()" style="background:none;border:none;color:#ff4444;cursor:pointer;font-size:1.1rem">🗑️</button>
+    </div>
+  `).join('');
 }
-function convertSpeed(){conv(+document.getElementById('spdVal').value,spdF[document.getElementById('spdFrom').value],spdF[document.getElementById('spdTo').value],'spdResult');}
-function convertArea(){conv(+document.getElementById('areaVal').value,areaF[document.getElementById('areaFrom').value],areaF[document.getElementById('areaTo').value],'areaResult');}
-function convertVolume(){conv(+document.getElementById('volVal').value,volF[document.getElementById('volFrom').value],volF[document.getElementById('volTo').value],'volResult');}
-function convertTime(){conv(+document.getElementById('timeVal').value,timeF[document.getElementById('timeFrom').value],timeF[document.getElementById('timeTo').value],'timeResult');}
-function convertBase(){const v=parseInt(document.getElementById('nbVal').value,+document.getElementById('nbFrom').value);document.getElementById('nbResult').textContent=isNaN(v)?'Invalid':v.toString(+document.getElementById('nbTo').value).toUpperCase();}
-// Clock
-function initTool(id) {
-  if(id==='clock') { clearInterval(window._clockInt); window._clockInt=setInterval(()=>{ const n=new Date(); document.getElementById('clockResult').textContent=n.toLocaleTimeString()+'\n'+n.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}); },1000); }
-  if(id==='worldclock') updateWorldClock();
+ 
+let timerInterval,timerRunning=false,timerSeconds=0;
+function initTimer(){setTimeout(()=>{},100);}
+function timerToggle(){
+  if(timerRunning){clearInterval(timerInterval);timerRunning=false;document.getElementById('timerStartBtn').textContent='▶ Resume';}
+  else{timerRunning=true;document.getElementById('timerStartBtn').textContent='⏸ Pause';
+    timerInterval=setInterval(()=>{timerSeconds++;const h=Math.floor(timerSeconds/3600),m=Math.floor(timerSeconds%3600/60),s=timerSeconds%60;
+    document.getElementById('timerDisplay').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;},1000);}
 }
-function updateWorldClock() {
-  const zones=[['India (IST)','Asia/Kolkata'],['USA New York','America/New_York'],['UK London','Europe/London'],['Japan Tokyo','Asia/Tokyo'],['Australia Sydney','Australia/Sydney'],['Dubai (UAE)','Asia/Dubai']];
-  document.getElementById('wcResult').innerHTML=zones.map(([n,z])=>`<b style="color:var(--accent5)">${n}:</b> ${new Date().toLocaleTimeString('en-US',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit'})}`).join('\n');
-  clearInterval(window._wcInt); window._wcInt=setInterval(()=>{if(document.getElementById('wcResult'))document.getElementById('wcResult').innerHTML=zones.map(([n,z])=>`<b style="color:var(--accent5)">${n}:</b> ${new Date().toLocaleTimeString('en-US',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit'})}`).join('\n');},1000);
+function timerReset(){clearInterval(timerInterval);timerRunning=false;timerSeconds=0;if(document.getElementById('timerDisplay'))document.getElementById('timerDisplay').textContent='00:00:00';if(document.getElementById('timerStartBtn'))document.getElementById('timerStartBtn').textContent='▶ Start';}
+ 
+let cdInterval;
+function startCountdown(){
+  clearInterval(cdInterval);
+  let secs=(+document.getElementById('cdMin').value||0)*60+(+document.getElementById('cdSec').value||0);
+  cdInterval=setInterval(()=>{
+    if(secs<=0){clearInterval(cdInterval);document.getElementById('cdDisplay').textContent='⏰ Time Up!';return;}
+    secs--;const m=Math.floor(secs/60),s=secs%60;
+    document.getElementById('cdDisplay').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  },1000);
 }
-// Stopwatch
-let swRunning=false, swStart=0, swElapsed=0, swLapTime=0, swInt;
-function swToggle(){
-  if(!swRunning){swRunning=true;swStart=Date.now()-swElapsed;document.getElementById('swBtn').textContent='⏸ Pause';swInt=setInterval(()=>{swElapsed=Date.now()-swStart;const ms=swElapsed%1000,s=Math.floor(swElapsed/1000)%60,m=Math.floor(swElapsed/60000);document.getElementById('swDisplay').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(ms).padStart(3,'0')}`;},50);}
-  else{swRunning=false;clearInterval(swInt);document.getElementById('swBtn').textContent='▶ Start';}
+ 
+function simpleHash(){
+  const s=document.getElementById('hashi').value;
+  let h=0;for(let i=0;i<s.length;i++){h=(Math.imul(31,h)+s.charCodeAt(i))|0;}
+  document.getElementById('hashr').textContent='Hash: '+Math.abs(h).toString(16).padStart(8,'0').toUpperCase()+Math.abs(h^0xDEADBEEF).toString(16).padStart(8,'0').toUpperCase();
 }
-function swReset(){clearInterval(swInt);swRunning=false;swElapsed=0;document.getElementById('swDisplay').textContent='00:00.000';document.getElementById('swBtn').textContent='▶ Start';document.getElementById('swLaps').innerHTML='';}
-// Countdown
-let cdInt, cdSecs=300, cdRunning=false;
-function cdToggle(){
-  if(!cdRunning){cdSecs=+document.getElementById('cdMin').value*60||300;cdRunning=true;document.getElementById('cdBtn').textContent='⏸ Pause';cdInt=setInterval(()=>{cdSecs--;const m=Math.floor(cdSecs/60),s=cdSecs%60;document.getElementById('cdResult').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;if(cdSecs<=0){clearInterval(cdInt);cdRunning=false;document.getElementById('cdResult').textContent='⏰ Time\'s up!';document.getElementById('cdBtn').textContent='▶ Start';}},1000);}
-  else{clearInterval(cdInt);cdRunning=false;document.getElementById('cdBtn').textContent='▶ Start';}
+ 
+function calcGPA(){
+  const rows=document.querySelectorAll('.gparow');
+  let totalPoints=0,totalCredits=0;
+  rows.forEach(r=>{
+    const inputs=r.querySelectorAll('input');
+    const g=+inputs[1].value,c=+inputs[2].value;
+    if(g&&c){totalPoints+=g*c;totalCredits+=c;}
+  });
+  const gpa=totalCredits?totalPoints/totalCredits:0;
+  document.getElementById('gpar').innerHTML=`GPA: <b style="font-size:2rem;color:var(--accent);font-family:Orbitron">${gpa.toFixed(2)}</b> / 4.0`;
 }
-function calcDateDiff(){const d1=new Date(document.getElementById('dd1').value),d2=new Date(document.getElementById('dd2').value),diff=Math.abs(d2-d1);const days=Math.floor(diff/864e5);document.getElementById('ddResult').textContent=`${days} days (${Math.floor(days/7)} weeks, ${days%7} days)`;}
-function unixConvert(){document.getElementById('unixResult').textContent=new Date(+document.getElementById('unixIn').value*1000).toString();}
-function unixNow(){document.getElementById('unixResult').textContent=Math.floor(Date.now()/1000);}
-function getDOW(){const d=new Date(document.getElementById('dowIn').value);const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];document.getElementById('dowResult').textContent=days[d.getDay()];}
-function nextBday(){
-  const b=new Date(document.getElementById('bdayIn').value);
-  const now=new Date();
-  let next=new Date(now.getFullYear(),b.getMonth(),b.getDate());
-  if(next<=now) next.setFullYear(now.getFullYear()+1);
-  const diff=Math.ceil((next-now)/864e5);
-  document.getElementById('bdayResult').textContent=`🎂 Next birthday in ${diff} days!`;
+ 
+function genTimetable(){
+  const subs=document.getElementById('subjects').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const hrs=+document.getElementById('shours').value||4;
+  const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  let html='';
+  days.forEach(day=>{
+    html+=`<div style="margin-bottom:8px"><b style="color:var(--accent)">${day}:</b> `;
+    for(let h=0;h<hrs;h++){
+      const sub=subs[Math.floor(Math.random()*subs.length)];
+      html+=`<span class="badge">${sub}</span>`;
+    }
+    html+='</div>';
+  });
+  document.getElementById('ttresult').innerHTML=html||'Enter subjects first!';
 }
-const diceFaces=['⚀','⚁','⚂','⚃','⚄','⚅'];
-function rollDice(){const n=Math.min(+document.getElementById('diceN').value||1,6);document.getElementById('diceResult').textContent=Array.from({length:n},()=>diceFaces[Math.floor(Math.random()*6)]).join(' ');}
-function flipCoin(){document.getElementById('coinResult').textContent=Math.random()<0.5?'🪙 HEADS':'🪙 TAILS';}
-const adj=['Cool','Epic','Dark','Swift','Neon','Ghost','Cyber','Ultra','Mega','Super'];
-const noun=['Wolf','Fox','Tiger','Eagle','Dragon','Storm','Blade','Shadow','Ninja','Phoenix'];
-function genUsername(){document.getElementById('nameResult').textContent=adj[Math.floor(Math.random()*10)]+noun[Math.floor(Math.random()*10)]+Math.floor(Math.random()*999);}
-let todos=[];
-function addTodo(){const t=document.getElementById('todoIn').value.trim();if(!t)return;todos.push({t,d:false});document.getElementById('todoIn').value='';renderTodos();}
-function renderTodos(){document.getElementById('todoList').innerHTML=todos.map((t,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:var(--bg);margin-bottom:6px;"><input type="checkbox" ${t.d?'checked':''} onchange="todos[${i}].d=!todos[${i}].d;renderTodos()"><span style="${t.d?'text-decoration:line-through;color:var(--muted)':''}">${t.t}</span><button onclick="todos.splice(${i},1);renderTodos()" style="margin-left:auto;background:none;border:none;color:var(--accent8);cursor:pointer;font-size:1rem">✕</button></div>`).join('');}
-function playRPS(choice){const opts=['✊','✋','✌️'];const comp=opts[Math.floor(Math.random()*3)];let result;if(choice===comp)result='🤝 Draw!';else if((choice==='✊'&&comp==='✌️')||(choice==='✋'&&comp==='✊')||(choice==='✌️'&&comp==='✋'))result='🎉 You Win!';else result='😢 You Lose!';document.getElementById('rpsResult').textContent=`You: ${choice}  Computer: ${comp}\n${result}`;}
-const quotes=["The only way to do great work is to love what you do. — Steve Jobs","In the middle of every difficulty lies opportunity. — Einstein","It always seems impossible until it's done. — Nelson Mandela","Be yourself; everyone else is already taken. — Oscar Wilde","The future belongs to those who believe in their dreams. — Eleanor Roosevelt","Success is not final, failure is not fatal. — Churchill","Believe you can and you're halfway there. — T. Roosevelt"];
-function getQuote(){document.getElementById('quoteResult').textContent=quotes[Math.floor(Math.random()*quotes.length)];}
-function toast(msg='✅ Copied!'){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
-
-// Init
-renderTools(tools);
+ 
+let breathPhase=0,breathInterval;
+function startBreathing(){
+  const phases=[{label:'Inhale...',dur:4000},{label:'Hold...',dur:7000},{label:'Exhale...',dur:8000}];
+  function doPhase(){
+    const p=phases[breathPhase%3];
+    document.getElementById('breathLabel').textContent=p.label;
+    document.getElementById('breathCircle').style.transform=breathPhase%3===0?'scale(1.4)':breathPhase%3===1?'scale(1.4)':'scale(1)';
+    breathPhase++;
+    breathInterval=setTimeout(doPhase,p.dur);
+  }
+  doPhase();
+  document.getElementById('breathBtn').textContent='Stop';
+  document.getElementById('breathBtn').onclick=()=>{clearTimeout(breathInterval);document.getElementById('breathLabel').textContent='Stopped';document.getElementById('breathCircle').style.transform='scale(1)';};
+}
+ 
+let alarms=[];
+function setAlarm(){
+  const t=document.getElementById('alarmtime').value,l=document.getElementById('alarmlabel').value||'Alarm';
+  if(!t){alert('Set a time!');return;}
+  alarms.push({time:t,label:l});
+  document.getElementById('alarmstatus').textContent=`Alarm set for ${t} (${l}) ✅`;
+  renderAlarms();
+  setInterval(()=>{const now=new Date().toTimeString().slice(0,5);alarms.forEach(a=>{if(a.time===now){alert(`⏰ ${a.label}`);a.fired=true;}});},1000);
+}
+function renderAlarms(){
+  document.getElementById('alarmlist').innerHTML=alarms.map((a,i)=>`<div class="result">${a.time} - ${a.label} <button class="btn btn-sm" onclick="alarms.splice(${i},1);renderAlarms()">Remove</button></div>`).join('');
+}
+ 
+function startCompass(){
+  if(!window.DeviceOrientationEvent){alert('Not supported on this device');return;}
+  const dirs=['N','NE','E','SE','S','SW','W','NW'];
+  window.addEventListener('deviceorientation',(e)=>{
+    const deg=e.alpha||0;
+    document.getElementById('compassDisplay').style.transform=`rotate(${-deg}deg)`;
+    const idx=Math.round(deg/45)%8;
+    document.getElementById('compassDir').textContent=dirs[idx]+' '+Math.round(deg)+'°';
+  });
+}
+ 
+function initAlarm(){}
+ 
+// ===== AI CHAT =====
+async function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const msg=inp.value.trim();
+  if(!msg) return;
+  inp.value='';
+  appendMsg('user',msg,'👤');
+  document.getElementById('typingIndicator').textContent='🤖 AI is thinking...';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:'Tum ek helpful AI assistant ho. User Urdu ya English mein pooch sakta hai. Simple, clear aur helpful jawab do. Emojis use karo jahan appropriate ho.',
+        messages:[{role:'user',content:msg}]
+      })
+    });
+    const data=await res.json();
+    const reply=data.content?.[0]?.text||'Sorry, kuch masla hua!';
+    document.getElementById('typingIndicator').textContent='';
+    appendMsg('ai',reply,'🤖');
+  } catch(e){
+    document.getElementById('typingIndicator').textContent='';
+    appendMsg('ai','Network error. Please try again! 🔄','🤖');
+  }
+}
+ 
+function appendMsg(role,text,avatar){
+  const div=document.createElement('div');
+  div.className=`msg ${role}`;
+  div.innerHTML=`<div class="msg-avatar">${avatar}</div><div class="msg-bubble">${text}</div>`;
+  document.getElementById('chatMessages').appendChild(div);
+  document.getElementById('chatMessages').scrollTop=999999;
+}
+ 
+// ===== GAMES =====
+function openGame(id){
+  const g=games.find(x=>x.id===id);
+  document.getElementById('gamePanelTitle').textContent=g.icon+' '+g.name;
+  document.getElementById('gamePanelBody').innerHTML=renderGame(id);
+  document.getElementById('gamePanel').classList.add('open');
+  if(id==='snake') initSnake();
+  if(id==='memory') initMemory();
+  if(id==='quiz') initQuiz();
+  if(id==='wordguess') initWordGuess();
+  if(id==='tictactoe') initTicTacToe();
+}
+function closeGame(){ document.getElementById('gamePanel').classList.remove('open'); if(snakeInterval) clearInterval(snakeInterval); }
+ 
+function renderGame(id){
+  switch(id){
+    case 'snake': return `
+      <div style="text-align:center">
+        <div style="margin-bottom:8px;font-size:0.9rem;color:var(--text2)">Score: <span id="snakeScore" style="color:var(--accent);font-family:Orbitron;font-size:1.2rem">0</span></div>
+        <canvas id="snakeCanvas" width="300" height="300"></canvas>
+        <div style="margin-top:8px">
+          <div><button class="btn btn-sm" onclick="snakeDir={x:0,y:-1}">▲</button></div>
+          <div><button class="btn btn-sm" onclick="snakeDir={x:-1,y:0}">◄</button>
+          <button class="btn btn-sm" onclick="snakeDir={x:0,y:1}">▼</button>
+          <button class="btn btn-sm" onclick="snakeDir={x:1,y:0}">►</button></div>
+        </div>
+        <button class="btn" onclick="initSnake()" style="margin-top:8px">New Game</button>
+      </div>`;
+    case 'memory': return `
+      <div style="text-align:center">
+        <div style="margin-bottom:8px">Moves: <span id="memMoves" style="color:var(--accent);font-family:Orbitron">0</span></div>
+        <div class="memory-grid" id="memGrid"></div>
+        <button class="btn" onclick="initMemory()" style="margin-top:1rem">New Game</button>
+      </div>`;
+    case 'quiz': return `
+      <div id="quizContainer">
+        <div id="quizProgress" style="color:var(--text2);font-size:0.9rem;margin-bottom:0.5rem"></div>
+        <div id="quizQuestion" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem"></div>
+        <div id="quizOptions"></div>
+        <div id="quizScore" style="font-family:Orbitron;color:var(--accent);margin-top:1rem"></div>
+      </div>`;
+    case 'wordguess': return `
+      <div style="text-align:center">
+        <div id="wgHint" style="color:var(--text2);margin-bottom:0.5rem"></div>
+        <div class="word-display" id="wgDisplay"></div>
+        <div id="wgWrong" style="color:var(--accent3);margin:8px 0;font-size:0.9rem"></div>
+        <div class="row" style="justify-content:center">
+          <input class="inp" id="wgInput" placeholder="Guess a letter" maxlength="1" style="max-width:80px;text-align:center;font-size:1.2rem;font-family:Orbitron" onkeydown="if(event.key==='Enter')guessLetter()">
+          <button class="btn" onclick="guessLetter()">Guess</button>
+        </div>
+        <div id="wgResult" style="font-family:Orbitron;font-size:1.5rem;margin-top:1rem"></div>
+        <button class="btn" onclick="initWordGuess()" style="margin-top:0.5rem">New Word</button>
+      </div>`;
+    case 'tictactoe': return `
+      <div style="text-align:center">
+        <div id="tttStatus" style="font-family:Orbitron;color:var(--accent);margin-bottom:1rem;font-size:1rem">Your turn (X)</div>
+        <div id="tttBoard" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:240px;margin:0 auto"></div>
+        <div id="tttScore" style="margin-top:1rem;color:var(--text2)"></div>
+        <button class="btn" onclick="initTicTacToe()" style="margin-top:0.5rem">New Game</button>
+      </div>`;
+    default: return '';
+  }
+}
+ 
+// SNAKE
+let snakeInterval,snake,snakeDir,snakeFood,snakeScore=0;
+function initSnake(){
+  if(snakeInterval) clearInterval(snakeInterval);
+  snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+  snakeDir={x:1,y:0};snakeScore=0;
+  spawnFood();
+  snakeInterval=setInterval(moveSnake,150);
+  document.addEventListener('keydown',handleSnakeKey);
+}
+function spawnFood(){const c=document.getElementById('snakeCanvas');snakeFood={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};}
+function handleSnakeKey(e){
+  if(e.key==='ArrowUp'&&snakeDir.y!==1) snakeDir={x:0,y:-1};
+  else if(e.key==='ArrowDown'&&snakeDir.y!==-1) snakeDir={x:0,y:1};
+  else if(e.key==='ArrowLeft'&&snakeDir.x!==1) snakeDir={x:-1,y:0};
+  else if(e.key==='ArrowRight'&&snakeDir.x!==-1) snakeDir={x:1,y:0};
+}
+function moveSnake(){
+  const head={x:snake[0].x+snakeDir.x,y:snake[0].y+snakeDir.y};
+  if(head.x<0||head.x>=20||head.y<0||head.y>=20||snake.some(s=>s.x===head.x&&s.y===head.y)){
+    clearInterval(snakeInterval);
+    const canvas=document.getElementById('snakeCanvas');
+    if(canvas){const ctx=canvas.getContext('2d');ctx.fillStyle='rgba(255,50,50,0.3)';ctx.fillRect(0,0,300,300);ctx.fillStyle='#fff';ctx.font='20px Orbitron';ctx.textAlign='center';ctx.fillText('Game Over!',150,150);}
+    return;
+  }
+  snake.unshift(head);
+  if(head.x===snakeFood.x&&head.y===snakeFood.y){snakeScore+=10;spawnFood();const el=document.getElementById('snakeScore');if(el)el.textContent=snakeScore;}
+  else snake.pop();
+  drawSnake();
+}
+function drawSnake(){
+  const canvas=document.getElementById('snakeCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d'),cs=15;
+  ctx.fillStyle='#0d0d1f';ctx.fillRect(0,0,300,300);
+  ctx.fillStyle='#00f5ff';
+  snake.forEach((s,i)=>{ctx.globalAlpha=i===0?1:0.8-i*0.02;ctx.fillRect(s.x*cs,s.y*cs,cs-1,cs-1);});
+  ctx.globalAlpha=1;ctx.fillStyle='#f59e0b';ctx.fillRect(snakeFood.x*cs,snakeFood.y*cs,cs-1,cs-1);
+}
+ 
+// MEMORY
+let memCards=[],memFlipped=[],memMatched=[],memMoves2=0;
+function initMemory(){
+  const emojis=['🚀','🎮','🌟','🔥','💎','🦊','🍕','🎸'];
+  memCards=[...emojis,...emojis].sort(()=>Math.random()-0.5).map((e,i)=>({id:i,emoji:e,flipped:false,matched:false}));
+  memFlipped=[];memMatched=[];memMoves2=0;
+  renderMemory();
+}
+function renderMemory(){
+  document.getElementById('memGrid').innerHTML=memCards.map(c=>`
+    <div class="mem-card ${c.flipped||c.matched?'flipped':''} ${c.matched?'matched':''}" onclick="flipMem(${c.id})">
+      ${c.flipped||c.matched?c.emoji:''}
+    </div>`).join('');
+}
+function flipMem(id){
+  if(memFlipped.length===2||memCards[id].flipped||memCards[id].matched) return;
+  memCards[id].flipped=true;memFlipped.push(id);renderMemory();
+  if(memFlipped.length===2){
+    memMoves2++;document.getElementById('memMoves').textContent=memMoves2;
+    if(memCards[memFlipped[0]].emoji===memCards[memFlipped[1]].emoji){
+      memFlipped.forEach(i=>memCards[i].matched=true);memFlipped=[];
+      if(memCards.every(c=>c.matched)) setTimeout(()=>alert('🎉 You won in '+memMoves2+' moves!'),200);
+    } else setTimeout(()=>{memFlipped.forEach(i=>memCards[i].flipped=false);memFlipped=[];renderMemory();},800);
+    renderMemory();
+  }
+}
+ 
+// QUIZ
+const quizData=[
+  {q:'What is the capital of France?',opts:['London','Berlin','Paris','Madrid'],a:2},
+  {q:'How many planets in our solar system?',opts:['7','8','9','10'],a:1},
+  {q:'What is H2O?',opts:['Oxygen','Water','Hydrogen','Salt'],a:1},
+  {q:'Who painted the Mona Lisa?',opts:['Van Gogh','Picasso','Da Vinci','Monet'],a:2},
+  {q:'What is 15 × 15?',opts:['200','225','215','250'],a:1},
+  {q:'Which is the largest ocean?',opts:['Atlantic','Indian','Arctic','Pacific'],a:3},
+  {q:'How many sides does a hexagon have?',opts:['5','6','7','8'],a:1},
+  {q:'What gas do plants absorb?',opts:['Oxygen','Nitrogen','CO2','Helium'],a:2},
+  {q:'Fastest land animal?',opts:['Lion','Horse','Cheetah','Leopard'],a:2},
+  {q:'How many hours in a day?',opts:['12','20','24','48'],a:2},
+];
+let quizIdx=0,quizScore2=0;
+function initQuiz(){quizIdx=0;quizScore2=0;showQuestion();}
+function showQuestion(){
+  if(quizIdx>=quizData.length){
+    document.getElementById('quizQuestion').textContent='Quiz Complete! 🎉';
+    document.getElementById('quizOptions').innerHTML='';
+    document.getElementById('quizScore').textContent=`Score: ${quizScore2}/${quizData.length}`;
+    return;
+  }
+  const q=quizData[quizIdx];
+  document.getElementById('quizProgress').textContent=`Question ${quizIdx+1}/${quizData.length}`;
+  document.getElementById('quizQuestion').textContent=q.q;
+  document.getElementById('quizOptions').innerHTML=q.opts.map((o,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+  document.getElementById('quizScore').textContent=`Score: ${quizScore2}`;
+}
+function answerQuiz(idx){
+  const q=quizData[quizIdx];
+  document.querySelectorAll('.quiz-option').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('correct');else if(i===idx&&i!==q.a)b.classList.add('wrong');});
+  if(idx===q.a) quizScore2++;
+  quizIdx++;
+  setTimeout(showQuestion,1000);
+}
+ 
+// WORD GUESS
+const wordList=['APPLE','BRAIN','CLOUD','DANCE','EARTH','FLAME','GLOBE','HEART','INPUT','JUICE','KNIFE','LEMON','MAGIC','NIGHT','OCEAN','PIZZA','QUEEN','RIVER','SUGAR','TIGER','ULTRA','VIVID','WATER','XENON','YACHT','ZEBRA'];
+let wgWord,wgGuessed,wgWrongLetters;
+function initWordGuess(){
+  wgWord=wordList[Math.floor(Math.random()*wordList.length)];
+  wgGuessed=[];wgWrongLetters=[];
+  document.getElementById('wgResult').textContent='';
+  renderWordGuess();
+}
+function renderWordGuess(){
+  document.getElementById('wgDisplay').innerHTML=wgWord.split('').map(l=>`<div class="letter-box">${wgGuessed.includes(l)?l:''}</div>`).join('');
+  document.getElementById('wgWrong').textContent=wgWrongLetters.length?'Wrong: '+wgWrongLetters.join(', ')+' ('+wgWrongLetters.length+'/6)':'';
+  if(wgWrongLetters.length>=6){document.getElementById('wgResult').textContent='❌ Game Over! Word: '+wgWord;}
+  else if(wgWord.split('').every(l=>wgGuessed.includes(l))){document.getElementById('wgResult').textContent='🎉 You Won!';}
+}
+function guessLetter(){
+  const l=document.getElementById('wgInput').value.toUpperCase().trim();
+  document.getElementById('wgInput').value='';
+  if(!l||wgGuessed.includes(l)||wgWrongLetters.includes(l)) return;
+  if(wgWord.includes(l)) wgGuessed.push(l);
+  else wgWrongLetters.push(l);
+  renderWordGuess();
+}
+ 
+// TIC TAC TOE
+let tttBoard2,tttPlayer,tttScores={X:0,O:0};
+function initTicTacToe(){
+  tttBoard2=Array(9).fill('');tttPlayer='X';
+  renderTTT();document.getElementById('tttStatus').textContent='Your turn (X)';
+}
+function renderTTT(){
+  document.getElementById('tttBoard').innerHTML=tttBoard2.map((c,i)=>`
+    <div onclick="tttClick(${i})" style="background:var(--card2);border:2px solid var(--border);border-radius:8px;height:70px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:2rem;font-family:Orbitron;color:${c==='X'?'var(--accent)':'var(--accent3)'};transition:all 0.2s">${c}</div>
+  `).join('');
+  document.getElementById('tttScore').textContent=`You (X): ${tttScores.X} | AI (O): ${tttScores.O}`;
+}
+function tttClick(i){
+  if(tttBoard2[i]||tttCheckWin()) return;
+  tttBoard2[i]='X';renderTTT();
+  const w=tttCheckWin();
+  if(w){tttScores[w]++;document.getElementById('tttStatus').textContent=w==='X'?'🎉 You Win!':'😢 AI Wins!';renderTTT();return;}
+  if(tttBoard2.every(c=>c)){document.getElementById('tttStatus').textContent='🤝 Draw!';return;}
+  document.getElementById('tttStatus').textContent='AI thinking...';
+  setTimeout(tttAI,400);
+}
+function tttAI(){
+  const empty=tttBoard2.reduce((a,c,i)=>c===''?[...a,i]:a,[]);
+  if(!empty.length) return;
+  // try win, then block, then random
+  let move=-1;
+  for(const m of empty){const b=[...tttBoard2];b[m]='O';if(tttCheckWinFor(b,'O')){move=m;break;}}
+  if(move===-1) for(const m of empty){const b=[...tttBoard2];b[m]='X';if(tttCheckWinFor(b,'X')){move=m;break;}}
+  if(move===-1) move=empty[Math.floor(Math.random()*empty.length)];
+  tttBoard2[move]='O';renderTTT();
+  const w=tttCheckWin();
+  if(w){tttScores[w]++;document.getElementById('tttStatus').textContent=w==='X'?'🎉 You Win!':'😢 AI Wins!';renderTTT();}
+  else if(tttBoard2.every(c=>c)) document.getElementById('tttStatus').textContent='🤝 Draw!';
+  else document.getElementById('tttStatus').textContent='Your turn (X)';
+}
+function tttCheckWin(){return tttCheckWinFor(tttBoard2,'X')?'X':tttCheckWinFor(tttBoard2,'O')?'O':null;}
+function tttCheckWinFor(b,p){
+  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  return lines.some(l=>l.every(i=>b[i]===p));
+}
+ 
+// UNIT CONVERT INIT
+function initUnitConvert(){updateUnits();}
+ 
+// ===== RUN =====
+init();
+document.getElementById('quick-tools').addEventListener('click',()=>{});
+setTimeout(()=>{updateUnits();},100);
 </script>
 </body>
 </html>
+ 
